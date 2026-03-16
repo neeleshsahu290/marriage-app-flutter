@@ -52,6 +52,14 @@ extension TranslateExtension on BuildContext {
       'heightHint': tr.heightHint,
       'heightError': tr.heightError,
 
+      'cityLabel': tr.cityLabel,
+      'cityHint': tr.cityHint,
+      'cityError': tr.cityError,
+
+      'countryLabel': tr.countryLabel,
+      'countryHint': tr.countryHint,
+      'countryError': tr.countryError,
+
       'religionLabel': tr.religionLabel,
       'religionHint': tr.religionHint,
       'religionError': tr.religionError,

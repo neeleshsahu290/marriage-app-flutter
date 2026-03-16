@@ -2,7 +2,9 @@ import 'dart:developer';
 
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
+import 'package:swan_match/core/storage/app_prefs.dart';
 import 'package:swan_match/core/storage/database_config.dart';
+import 'package:swan_match/core/storage/pref_names.dart';
 import 'package:swan_match/match_status.dart';
 import 'package:swan_match/shared/models/user.dart';
 
@@ -50,7 +52,10 @@ class SQLiteDbStorage {
     }
   }
 
-  Future<List<User>> getProfiles({required String status}) async {
+  Future<List<User>> getProfiles({
+    required String status,
+    bool? theyDeclined,
+  }) async {
     try {
       if (db == null) {
         await open();
@@ -70,6 +75,12 @@ class SQLiteDbStorage {
           isSentByMe = false;
         }
 
+        // Declined logic
+        if (status == MatchStatus.REJECTED.name && theyDeclined != null) {
+          isSentByMe = theyDeclined ? 1 == 1 : 0 == 1;
+          isSentByMe = theyDeclined;
+        }
+
         final List<Map<String, dynamic>> rows = await db!.rawQuery(
           DatabaseConfig.getProfilesByStatusByUser,
           [status, isSentByMe],
@@ -83,6 +94,25 @@ class SQLiteDbStorage {
     return [];
   }
 
+  Future<List<User>> getBlockedByMe(String userId) async {
+    try {
+      if (db == null) {
+        await open();
+      }
+
+      final rows = await db!.rawQuery(DatabaseConfig.getBlockedByMe, [
+        MatchStatus.BLOCKED.name,
+        userId,
+      ]);
+
+      return rows.map((row) => User.fromDb(row)).toList();
+    } catch (e) {
+      log("getBlockedByMe error $e");
+    }
+
+    return [];
+  }
+
   Future<void> changeMatchStatus({
     required String status,
     required String matchId,
@@ -90,7 +120,12 @@ class SQLiteDbStorage {
     if (db == null) {
       await open();
     }
-    await db!.rawUpdate(DatabaseConfig.changeMatchStatus, [status, matchId]);
+    final actionBy = AppPrefs.getString(PrefNames.userId);
+    await db!.rawUpdate(DatabaseConfig.changeMatchStatus, [
+      status,
+      actionBy,
+      matchId,
+    ]);
   }
 
   Future<void> insertMatches(List<User> matches) async {
@@ -113,5 +148,32 @@ class SQLiteDbStorage {
     } catch (e) {
       log("error $e");
     }
+  }
+
+  Future<Map<String, dynamic>> isUserBlocked(
+    String matchId,
+    String currentUserId,
+  ) async {
+    if (db == null) await open();
+
+    final result = await db!.rawQuery(
+      '''
+    SELECT status, action_by 
+    FROM recommended_matches
+    WHERE match_id = ?
+    ''',
+      [matchId],
+    );
+
+    if (result.isEmpty) {
+      return {"isBlocked": false, "blockedBy": null};
+    }
+
+    final row = result.first;
+
+    final status = row["status"];
+    final actionBy = row["action_by"];
+
+    return {"isBlocked": status == "BLOCKED", "blockedBy": actionBy};
   }
 }

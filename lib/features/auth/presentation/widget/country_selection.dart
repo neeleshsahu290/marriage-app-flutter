@@ -49,6 +49,7 @@ class _CountrySelectionState extends State<CountrySelection> {
     _filteredCountries = _allCountries;
 
     return showModalBottomSheet(
+      // ignore: use_build_context_synchronously
       context: context,
       isScrollControlled: true,
       backgroundColor: AppColors.background,

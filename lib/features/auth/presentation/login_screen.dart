@@ -31,6 +31,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
   late TextEditingController _controller;
   late TextEditingController _passController;
+  final ValueNotifier<bool> _showPassword = ValueNotifier(false);
 
   @override
   void initState() {
@@ -43,6 +44,8 @@ class _LoginScreenState extends State<LoginScreen> {
   void dispose() {
     _controller.dispose();
     _passController.dispose();
+    _showPassword.dispose();
+
     super.dispose();
   }
 
@@ -119,27 +122,43 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                               SizedBox(height: 2.h),
 
-                              PrimaryTextField(
-                                controller: _passController,
-                                label: context.tr.password,
-                                hintText: context.tr.enterPassword,
-                                onChanged: (str) {
-                                  context.read<UiCubit>().setDisabled(
-                                    _formKey.currentState!.validate(),
+                              ValueListenableBuilder<bool>(
+                                valueListenable: _showPassword,
+                                builder: (context, visible, _) {
+                                  return PrimaryTextField(
+                                    controller: _passController,
+                                    label: context.tr.password,
+                                    hintText: context.tr.enterPassword,
+                                    isPasswordField: true,
+                                    maxLines: 1,
+
+                                    obscureText: !visible,
+
+                                    onSuffixIconTap: () {
+                                      _showPassword.value =
+                                          !_showPassword.value;
+                                    },
+
+                                    onChanged: (str) {
+                                      context.read<UiCubit>().setDisabled(
+                                        _formKey.currentState!.validate(),
+                                      );
+                                    },
+
+                                    prrefixIcon: AssetConstants.mailDarkIcon,
+
+                                    validator: (str) {
+                                      if (str == null || str.trim().isEmpty) {
+                                        return context.tr.errorPasswordRequired;
+                                      }
+
+                                      if (str.length < 6) {
+                                        return context.tr.errorPasswordLength;
+                                      }
+
+                                      return null;
+                                    },
                                   );
-                                },
-
-                                prrefixIcon: AssetConstants.mailDarkIcon,
-                                validator: (str) {
-                                  if (str == null || str.trim().isEmpty) {
-                                    return context.tr.errorPasswordRequired;
-                                  }
-
-                                  if (str.length < 6) {
-                                    return context.tr.errorPasswordLength;
-                                  }
-
-                                  return null;
                                 },
                               ),
                             ],
@@ -150,7 +169,12 @@ class _LoginScreenState extends State<LoginScreen> {
                         Align(
                           alignment: Alignment.centerRight,
                           child: GestureDetector(
-                            child: Text('${context.tr.forgotPassword}?'),
+                            onTap: () {
+                              context.read<StartupCubit>().userCreated();
+
+                              context.push(RouteNames.forgotPassword);
+                            },
+                            child: Text(context.tr.forgotPassword),
                           ),
                         ),
                         SizedBox(height: 4.h),
@@ -190,7 +214,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                         RichText(
                           text: TextSpan(
-                            text: "${context.tr.alreadyHaveAccount}? ",
+                            text: "${context.tr.alreadyHaveAccount} ",
                             style: const TextStyle(
                               fontSize: 16,
                               color: AppColors.textSecondary,

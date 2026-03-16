@@ -5,16 +5,26 @@ import 'package:swan_match/core/di/service_locator.dart';
 import 'package:swan_match/core/router/router_refresh_notifier.dart';
 import 'package:swan_match/features/auth/cubit/auth_cubit.dart';
 import 'package:swan_match/features/auth/cubit/ui_cubit.dart';
+import 'package:swan_match/features/auth/presentation/change_password_screen.dart';
 import 'package:swan_match/features/auth/presentation/create_password_screen.dart';
 import 'package:swan_match/features/auth/presentation/email_otp_screen.dart';
 import 'package:swan_match/features/auth/presentation/email_screen.dart';
+import 'package:swan_match/features/auth/presentation/forgot_otp_screen.dart';
+import 'package:swan_match/features/auth/presentation/forgot_password_screen.dart';
 import 'package:swan_match/features/auth/presentation/login_screen.dart';
-import 'package:swan_match/features/chat/presentaion/chat_screen.dart';
+import 'package:swan_match/features/chat/cubit/chat_cubit.dart';
+import 'package:swan_match/features/chat/cubit/chat_list_cubit.dart';
+import 'package:swan_match/features/chat/presentaion/screen/chat_list_screen.dart';
+import 'package:swan_match/features/chat/presentaion/screen/chat_screen.dart';
 import 'package:swan_match/features/home/cubit/home_cubit.dart';
 import 'package:swan_match/features/home/pesentation/botton_nav_Scaffold.dart';
-import 'package:swan_match/features/matches/presentation/match_details_screen.dart';
-import 'package:swan_match/features/matches/presentation/matches_screen.dart';
-import 'package:swan_match/features/matches/provider/matches_cubit.dart';
+import 'package:swan_match/features/matches/cubit/blocked_ignored_cubit.dart';
+import 'package:swan_match/features/matches/cubit/declined_requests_cubit.dart';
+import 'package:swan_match/features/matches/presentation/ui/blocked_ignored_screen.dart';
+import 'package:swan_match/features/matches/presentation/ui/declined_requests_screen.dart';
+import 'package:swan_match/features/matches/presentation/ui/match_details_screen.dart';
+import 'package:swan_match/features/matches/presentation/ui/matches_screen.dart';
+import 'package:swan_match/features/matches/cubit/matches_cubit.dart';
 import 'package:swan_match/features/onboarding/cubit/onboarding_form_cubit.dart';
 import 'package:swan_match/features/onboarding/presentation/screens/intent_screen.dart';
 import 'package:swan_match/features/onboarding/presentation/screens/onboarding_screen.dart';
@@ -30,6 +40,7 @@ import 'package:swan_match/features/auth/presentation/phone_otp_screen.dart';
 import 'package:swan_match/features/setup/presentation/splash_screen.dart';
 import 'package:swan_match/features/home/pesentation/home_screen.dart';
 import 'package:swan_match/features/setup/presentation/welcome_screen.dart';
+import 'package:swan_match/features/subscription/presentation/subscription_plan_screen.dart';
 import 'package:swan_match/shared/models/user.dart';
 
 import 'route_names.dart';
@@ -94,6 +105,10 @@ GoRouter router = GoRouter(
       builder: (_, __) => const WelcomeScreen(),
     ),
 
+    // GoRoute(
+    //   path: RouteNames.introslider,
+    //   builder: (_, __) => const IntrosliderScreen(),
+    // ),
     ShellRoute(
       builder: (context, state, child) {
         return BlocProvider.value(value: getIt<AuthCubit>(), child: child);
@@ -132,7 +147,6 @@ GoRouter router = GoRouter(
             child: const EmailScreen(),
           ),
         ),
-
         GoRoute(
           path: RouteNames.emailOtp,
           builder: (context, state) {
@@ -149,6 +163,35 @@ GoRouter router = GoRouter(
           builder: (_, __) => BlocProvider(
             create: (context) => getIt<UiCubit>(),
             child: const CreatePasswordScreen(),
+          ),
+        ),
+
+        GoRoute(
+          path: RouteNames.forgotPassword,
+          builder: (context, state) {
+            return BlocProvider(
+              create: (context) => getIt<UiCubit>(),
+              child: ForgotPasswordScreen(),
+            );
+          },
+        ),
+
+        GoRoute(
+          path: RouteNames.forgotOtp,
+          builder: (context, state) {
+            return BlocProvider(
+              create: (context) => getIt<UiCubit>(),
+              child: ForgotOtpScreen(),
+            );
+          },
+        ),
+
+        GoRoute(
+          path: RouteNames.changePassord,
+
+          builder: (_, __) => BlocProvider(
+            create: (context) => getIt<UiCubit>(),
+            child: const ChangePasswordScreen(),
           ),
         ),
       ],
@@ -184,7 +227,14 @@ GoRouter router = GoRouter(
             child: const MatchesScreen(),
           ),
         ),
-        GoRoute(path: RouteNames.chat, builder: (_, __) => const ChatScreen()),
+        GoRoute(
+          path: RouteNames.chat,
+          builder: (_, __) => BlocProvider.value(
+            value: getIt<ChatListCubit>(),
+            child: ChatListScreen(),
+          ),
+        ),
+
         GoRoute(path: RouteNames.profile, builder: (_, __) => ProfileScreen()),
       ],
     ),
@@ -212,6 +262,47 @@ GoRouter router = GoRouter(
         create: (_) => getIt<SettingsCubit>(),
         child: const PreferencesScreen(),
       ),
+    ),
+
+    GoRoute(
+      path: RouteNames.chatItem,
+      builder: (context, state) {
+        final data = state.extra as Map<String, dynamic>;
+
+        return BlocProvider(
+          create: (_) => getIt<ChatCubit>(),
+          child: ChatScreen(
+            conversationId: data['conversationId'],
+            userId: data['userId'],
+            matchId: data["matchId"],
+          ),
+        );
+      },
+    ),
+
+    GoRoute(
+      path: RouteNames.declinedRequests,
+      builder: (context, state) {
+        return BlocProvider(
+          create: (_) => getIt<DeclinedRequestsCubit>()..loadData(),
+          child: const DeclinedRequestsScreen(),
+        );
+      },
+    ),
+
+    GoRoute(
+      path: RouteNames.blockedIgnored,
+      builder: (context, state) {
+        return BlocProvider(
+          create: (_) => getIt<BlockedIgnoredCubit>()..load(),
+          child: const BlockedIgnoredScreen(),
+        );
+      },
+    ),
+
+    GoRoute(
+      path: RouteNames.subscriptionPlan,
+      builder: (_, __) => const SubscriptionPlanScreen(),
     ),
   ],
 );

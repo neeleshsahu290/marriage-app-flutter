@@ -7,6 +7,7 @@ import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_ar.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
 import 'app_localizations_fr.dart';
 
 // ignore_for_file: type=lint
@@ -94,6 +95,7 @@ abstract class AppLocalizations {
   static const List<Locale> supportedLocales = <Locale>[
     Locale('ar'),
     Locale('en'),
+    Locale('es'),
     Locale('fr')
   ];
 
@@ -1098,6 +1100,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Date of birth is required'**
   String get dobError;
+
+  /// No description provided for @cityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get cityLabel;
+
+  /// No description provided for @cityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your city'**
+  String get cityHint;
+
+  /// No description provided for @cityError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your city'**
+  String get cityError;
+
+  /// No description provided for @countryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your country'**
+  String get countryHint;
+
+  /// No description provided for @countryError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your country'**
+  String get countryError;
 
   /// No description provided for @genderLabel.
   ///
@@ -2268,6 +2300,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Any education level'**
   String get anyEducation;
+
+  /// No description provided for @blockedIgnored.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked / Ignored'**
+  String get blockedIgnored;
+
+  /// No description provided for @blockedIgnoredSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t blocked or ignored any profiles yet'**
+  String get blockedIgnoredSubtitle;
+
+  /// No description provided for @declinedRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined Requests'**
+  String get declinedRequests;
+
+  /// No description provided for @viewProfilesYouOrTheyDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'View profiles you declined or that declined you'**
+  String get viewProfilesYouOrTheyDeclined;
+
+  /// No description provided for @viewBlockedProfiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage profiles you blocked or ignored'**
+  String get viewBlockedProfiles;
+
+  /// No description provided for @noBlockedProfiles.
+  ///
+  /// In en, this message translates to:
+  /// **'No blocked profiles'**
+  String get noBlockedProfiles;
+
+  /// No description provided for @blockedProfilesAppearHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Profiles you block will appear here'**
+  String get blockedProfilesAppearHere;
+
+  /// No description provided for @noIgnoredProfiles.
+  ///
+  /// In en, this message translates to:
+  /// **'No ignored profiles'**
+  String get noIgnoredProfiles;
+
+  /// No description provided for @ignoredProfilesAppearHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Profiles you passed will appear here'**
+  String get ignoredProfilesAppearHere;
+
+  /// No description provided for @unblockUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get unblockUser;
+
+  /// No description provided for @undoPass.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo Pass'**
+  String get undoPass;
+
+  /// No description provided for @chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get chat;
+
+  /// No description provided for @blockUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Block User'**
+  String get blockUser;
+
+  /// No description provided for @unblockAndChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock & Chat'**
+  String get unblockAndChat;
+
+  /// No description provided for @youBlockedUser.
+  ///
+  /// In en, this message translates to:
+  /// **'You blocked this user'**
+  String get youBlockedUser;
+
+  /// No description provided for @unblockToChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock to continue chatting.'**
+  String get unblockToChat;
+
+  /// No description provided for @cannotSendMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot send messages'**
+  String get cannotSendMessages;
+
+  /// No description provided for @userBlockedYou.
+  ///
+  /// In en, this message translates to:
+  /// **'This user has blocked you.'**
+  String get userBlockedYou;
+
+  /// No description provided for @firstChatMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello! It\'s nice to connect with you. I liked your profile.'**
+  String get firstChatMessage;
+
+  /// No description provided for @subscriptionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium Plans'**
+  String get subscriptionTitle;
+
+  /// No description provided for @freeTrialText.
+  ///
+  /// In en, this message translates to:
+  /// **'7 Days Free Trial Available'**
+  String get freeTrialText;
+
+  /// No description provided for @planMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get planMonthly;
+
+  /// No description provided for @planSixMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'6 Months'**
+  String get planSixMonths;
+
+  /// No description provided for @planYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'1 Year'**
+  String get planYearly;
+
+  /// No description provided for @durationOneMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'1 Month'**
+  String get durationOneMonth;
+
+  /// No description provided for @durationSixMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'6 Months'**
+  String get durationSixMonths;
+
+  /// No description provided for @durationYear.
+  ///
+  /// In en, this message translates to:
+  /// **'12 Months'**
+  String get durationYear;
+
+  /// No description provided for @bestLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'BEST'**
+  String get bestLabel;
+
+  /// No description provided for @subscribeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe'**
+  String get subscribeButton;
+
+  /// No description provided for @cancelAnytime.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel anytime • Secure payment'**
+  String get cancelAnytime;
+
+  /// No description provided for @unlimitedChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited chat'**
+  String get unlimitedChat;
+
+  /// No description provided for @seeLikes.
+  ///
+  /// In en, this message translates to:
+  /// **'See likes'**
+  String get seeLikes;
+
+  /// No description provided for @priorityProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority profile'**
+  String get priorityProfile;
+
+  /// No description provided for @moreMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'More matches'**
+  String get moreMatches;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
@@ -2279,7 +2515,7 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['ar', 'en', 'fr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['ar', 'en', 'es', 'fr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -2292,6 +2528,7 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'ar': return AppLocalizationsAr();
     case 'en': return AppLocalizationsEn();
+    case 'es': return AppLocalizationsEs();
     case 'fr': return AppLocalizationsFr();
   }
 

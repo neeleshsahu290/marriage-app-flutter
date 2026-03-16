@@ -128,6 +128,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
             : null,
       },
 
+      {context.tr.cityLabel: user.city},
+      {context.tr.countryLabel: user.country},
+
       {context.tr.labelReligion: context.t(user.religion ?? "")},
 
       {context.tr.labelFaithLevel: context.t(user.religiousFaith ?? "")},

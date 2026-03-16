@@ -1,6 +1,12 @@
 class AssetConstants {
   static const logo = 'assets/images/logo.png';
   static const placeholderImage = 'assets/images/placeholder.png';
+  static const swan1 = 'assets/images/swan1.jpeg';
+  static const swan2 = 'assets/images/swan2.jpeg';
+  static const swan3 = 'assets/images/swan3.jpeg';
+  static const swan4 = 'assets/images/swan4.jpeg';
+  static const swan5 = 'assets/images/swan5.jpeg';
+  static const swan6 = 'assets/images/swan6.jpeg';
 
   // Icons
   static const relationshipIcon = 'assets/icons/ic_relationship.svg';
@@ -34,4 +40,7 @@ class AssetConstants {
   static const cameraIcon = 'assets/icons/ic_camera.svg';
   static const logoutIcon = 'assets/icons/ic_logout.svg';
   static const deleteIcon = 'assets/icons/ic_delete.svg';
+
+  static const hideIcon = 'assets/icons/ic_hide.svg';
+  static const unHideIcon = 'assets/icons/ic_unhide.svg';
 }

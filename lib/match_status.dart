@@ -10,4 +10,4 @@ enum MatchStatus {
   RECIEVED,
 }
 
-enum CardType { recieved, accepted, sent, recommend }
+enum CardType { recieved, accepted, sent, recommend, blocked, passed }

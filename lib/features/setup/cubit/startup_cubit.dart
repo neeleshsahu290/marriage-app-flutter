@@ -1,4 +1,10 @@
 import 'package:bloc/bloc.dart';
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:swan_match/core/di/service_locator.dart';
+import 'package:swan_match/core/locale/locale_cubit.dart';
+import 'package:swan_match/core/router/route_names.dart';
+import 'package:swan_match/core/services/socket_service.dart';
 import 'package:swan_match/core/storage/app_prefs.dart';
 import 'package:swan_match/core/storage/pref_names.dart';
 import 'package:swan_match/core/storage/squlite_db_storage.dart';
@@ -68,21 +74,38 @@ class StartupCubit extends Cubit<StartupState> {
     return state.isLoggedIn && state.isOnoarding;
   }
 
-  Future<void> logout() async {
-    await repo.clearSession(); // clear prefs / token / flags
-    await SQLiteDbStorage.clearFullDb();
-    restart();
+  Future<void> logout(BuildContext context) async {
+    try {
+      /// 1️⃣ get language before clearing anything
+      final languageCode = AppPrefs.getString(PrefNames.languageCodeKey);
 
-    // emit(
-    //   StartupState.initial(
-    //     splashFinished: true, // splash already done
-    //     languageSelected: repo.isLanguageDone(),
-    //     intentSelected: false,
-    //     welcomeSelected: false,
-    //     isLoggedIn: false,
-    //     isOnoarding: false,
-    //     isEmailOtpSent: false,
-    //   ),
-    // );
+      /// 2️⃣ clear session
+      await repo.clearSession();
+
+      /// 3️⃣ clear database
+      await SQLiteDbStorage.clearFullDb();
+
+      /// 4️⃣ disconnect socket
+      if (getIt.isRegistered<SocketService>()) {
+        getIt<SocketService>().disconnect();
+      }
+
+      /// 5️⃣ reset dependency injection
+      await getIt.reset();
+
+      /// 6️⃣ rebuild dependencies
+      await setupDI();
+
+      /// 7️⃣ restore language
+      await AppPrefs.setBool(PrefNames.languageKey, true);
+      await AppPrefs.setString(PrefNames.languageCodeKey, languageCode);
+
+      /// 8️⃣ go to login
+      if (context.mounted) {
+        context.go(RouteNames.login);
+      }
+    } catch (e) {
+      debugPrint("Logout error: $e");
+    }
   }
 }

@@ -4,6 +4,7 @@ import 'dart:developer';
 import 'package:dio/dio.dart';
 import 'package:swan_match/core/constants/api_constants.dart';
 import 'package:swan_match/core/network/api_client.dart';
+import 'package:swan_match/core/services/subscription_manager.dart';
 import 'package:swan_match/core/storage/app_prefs.dart';
 import 'package:swan_match/core/storage/pref_names.dart';
 import 'package:swan_match/features/auth/data/auth_repository.dart';
@@ -111,6 +112,15 @@ class AuthRepositoryImpl implements AuthRepository {
         user['onboarding_completed'],
       );
 
+      await SubscriptionManager.I.update(
+        active: user['subscription_active'] ?? false,
+        plan: user['subscription_plan'],
+        expire: user['subscription_expire'] != null
+            ? DateTime.parse(user['subscription_expire'])
+            : null,
+        sentRequests: user['sent_requests'] ?? 0,
+      );
+
       await AppPrefs.setBool(PrefNames.isLoggedIn, true);
     } on DioException catch (e) {
       throw e.message ?? 'Something went wrong';
@@ -126,6 +136,41 @@ class AuthRepositoryImpl implements AuthRepository {
       );
     } on DioException catch (e) {
       throw e.message ?? 'Something went wrong';
+    }
+  }
+
+  @override
+  Future<void> sendForgotOtp({String? email, String? phone}) async {
+    try {
+      await api.post(
+        ApiConstants.sendForgotOtp,
+        data: {
+          if (email != null) "email": email,
+          if (phone != null) "phone": phone,
+        },
+      );
+    } on DioException catch (e) {
+      throw e.message ?? "Something went wrong";
+    }
+  }
+
+  @override
+  Future<void> verifyForgotOtp({
+    String? email,
+    String? phone,
+    required String otp,
+  }) async {
+    try {
+      await api.post(
+        ApiConstants.verifyForgotOtp,
+        data: {
+          if (email != null) "email": email,
+          if (phone != null) "phone": phone,
+          "otp": otp,
+        },
+      );
+    } on DioException catch (e) {
+      throw e.message ?? "Something went wrong";
     }
   }
 
@@ -169,6 +214,15 @@ class AuthRepositoryImpl implements AuthRepository {
         user['onboarding_completed'],
       );
 
+      await SubscriptionManager.I.update(
+        active: user['subscription_active'] ?? false,
+        plan: user['subscription_plan'],
+        expire: user['subscription_expire'] != null
+            ? DateTime.parse(user['subscription_expire'])
+            : null,
+        sentRequests: user['sent_requests'] ?? 0,
+      );
+
       await AppPrefs.setString(
         PrefNames.userProfile,
         jsonEncode(user['profile']),
@@ -177,6 +231,26 @@ class AuthRepositoryImpl implements AuthRepository {
       await AppPrefs.setBool(PrefNames.isLoggedIn, true);
     } on DioException catch (e) {
       throw e.message ?? 'Something went wrong';
+    }
+  }
+
+  @override
+  Future<void> changePassword({
+    String? email,
+    String? phone,
+    required String password,
+  }) async {
+    try {
+      await api.post(
+        ApiConstants.changePassword,
+        data: {
+          if (email != null) "email": email,
+          if (phone != null) "phone": phone,
+          "password": password,
+        },
+      );
+    } on DioException catch (e) {
+      throw e.message ?? "Something went wrong";
     }
   }
 }

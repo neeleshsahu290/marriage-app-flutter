@@ -68,6 +68,11 @@
   "labelEmail": "البريد الإلكتروني",
   "labelGender": "الجنس",
   "labelDob": "تاريخ الميلاد",
+  "cityLabel": "المدينة",
+  "cityHint": "أدخل مدينتك",
+  "cityError": "يرجى إدخال مدينتك",
+  "countryHint": "أدخل دولتك",
+  "countryError": "يرجى إدخال دولتك",
   "labelHeight": "الطول",
   "labelReligion": "الديانة",
   "labelFaithLevel": "مستوى الالتزام",
@@ -142,25 +147,18 @@
   "remove": "إزالة",
   "chatNow": "الدردشة الآن",
   "revokeRequest": "إلغاء الطلب المرسل",
-
   "height": "الطول",
   "selectHeight": "اختر الطول",
-
-
   "next": "التالي",
   "back": "رجوع",
-   "languages": "اللغات",
+  "languages": "اللغات",
   "done": "تم",
   "searchLanguage": "ابحث عن اللغة",
-
-    "selectLanguages": "اختر اللغات"
-,  "selectDate": "اختر التاريخ"
-,
- "emailVerified": "تم تأكيد البريد الإلكتروني بنجاح",
+  "selectLanguages": "اختر اللغات",
+  "selectDate": "اختر التاريخ",
+  "emailVerified": "تم تأكيد البريد الإلكتروني بنجاح",
   "phoneVerified": "تم تأكيد رقم الهاتف بنجاح",
-
-  "profileCreatedReady": "تم إنشاء الملف الشخصي. أنت جاهز الآن!"
-,
+  "profileCreatedReady": "تم إنشاء الملف الشخصي. أنت جاهز الآن!",
   "habitsTitle": "العادات",
   "highlightsTitle": "المميزات",
   "him": "هو",
@@ -230,17 +228,14 @@
   "distanceHint": "اختر أقصى مسافة",
   "distanceError": "يرجى تحديد المسافة",
   "selectHint": "اختر",
-
   "parentsStatusLabel": "حالة الوالدين",
   "parentsStatusError": "يرجى اختيار حالة الوالدين",
- "preferredDistanceLabel": "المسافة المفضلة",
+  "preferredDistanceLabel": "المسافة المفضلة",
   "preferredDistanceHint": "حدد أقصى مسافة",
   "preferredDistanceError": "يرجى تحديد مسافة صالحة",
-
   "preferredMinEducationLabel": "الحد الأدنى لمستوى التعليم",
   "preferredMinEducationHint": "اختر الحد الأدنى لمستوى التعليم",
   "preferredMinEducationError": "يرجى اختيار الحد الأدنى لمستوى التعليم",
- 
   "male": "ذكر",
   "female": "أنثى",
   "within6Months": "خلال 6 أشهر",
@@ -371,5 +366,45 @@
   "volunteering": "💬 العمل التطوعي",
   "mindfulness": "🕯️ اليقظة الذهنية",
   "gardening": "🌿 البستنة",
-  "anyEducation": "أي مستوى تعليمي"
+  "anyEducation": "أي مستوى تعليمي",
+  "blockedIgnored": "المحظور / المتجاهل",
+  "blockedIgnoredSubtitle": "لم تقم بحظر أو تجاهل أي ملفات شخصية بعد",
+  "declinedRequests": "الطلبات المرفوضة",
+  "viewProfilesYouOrTheyDeclined": "عرض الملفات الشخصية التي رفضتها أو التي رفضتك",
+  "viewBlockedProfiles": "إدارة الملفات الشخصية التي قمت بحظرها أو تجاهلها",
+  "noBlockedProfiles": "لا توجد ملفات شخصية محظورة",
+  "blockedProfilesAppearHere": "ستظهر الملفات الشخصية التي قمت بحظرها هنا",
+  "noIgnoredProfiles": "لا توجد ملفات شخصية متجاهلة",
+  "ignoredProfilesAppearHere": "ستظهر الملفات الشخصية التي قمت بتجاهلها هنا",
+  "unblockUser": "إلغاء الحظر",
+  "undoPass": "إلغاء التجاهل",
+    "chat": "الدردشة",
+  "blockUser": "حظر المستخدم",
+  "unblockAndChat": "إلغاء الحظر والدردشة",
+  "youBlockedUser": "لقد قمت بحظر هذا المستخدم",
+  "unblockToChat": "قم بإلغاء الحظر للمتابعة في الدردشة.",
+  "cannotSendMessages": "لا يمكنك إرسال رسائل",
+  "userBlockedYou": "قام هذا المستخدم بحظرك.",
+  "firstChatMessage": "مرحبًا! سعيد بالتواصل معك. أعجبني ملفك الشخصي.",
+    "subscriptionTitle": "الخطط المميزة",
+  "freeTrialText": "تجربة مجانية لمدة 7 أيام",
+
+  "planMonthly": "شهري",
+  "planSixMonths": "6 أشهر",
+  "planYearly": "سنة واحدة",
+
+  "durationOneMonth": "شهر واحد",
+  "durationSixMonths": "6 أشهر",
+  "durationYear": "12 شهر",
+
+  "bestLabel": "الأفضل",
+
+  "subscribeButton": "اشترك",
+
+  "cancelAnytime": "يمكن الإلغاء في أي وقت • دفع آمن",
+   "unlimitedChat": "دردشة غير محدودة",
+  "seeLikes": "عرض الإعجابات",
+  "priorityProfile": "أولوية في الظهور",
+  "moreMatches": "مطابقات أكثر"
+
 }

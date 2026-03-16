@@ -20,13 +20,16 @@ class ImagePlaceholder extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: LinearGradient(
-                  colors: [primary.withOpacity(0.9), primary.withOpacity(0.6)],
+                  colors: [
+                    primary.withValues(alpha: 0.9),
+                    primary.withValues(alpha: 0.6),
+                  ],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: primary.withOpacity(0.35),
+                    color: primary.withValues(alpha: 0.35),
                     blurRadius: 14,
                     spreadRadius: 2,
                   ),
@@ -42,7 +45,7 @@ class ImagePlaceholder extends StatelessWidget {
             Text(
               "No photo available",
               style: TextStyle(
-                color: primary.withOpacity(0.85),
+                color: primary.withValues(alpha: 0.85),
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
               ),

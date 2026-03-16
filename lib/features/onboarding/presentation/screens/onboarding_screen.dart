@@ -1,10 +1,13 @@
 // ignore_for_file: use_build_context_synchronously
 
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:swan_match/core/router/route_names.dart';
+import 'package:swan_match/core/services/location_service.dart';
 import 'package:swan_match/core/theme/app_colors.dart';
 import 'package:swan_match/core/utils/extensions.dart';
 import 'package:swan_match/core/utils/utils.dart';
@@ -28,6 +31,8 @@ class OnboardingScreen extends StatefulWidget {
 class _OnboardingScreenState extends State<OnboardingScreen> {
   final PageController _pageController = PageController();
   final ValueNotifier<int> _currentIndex = ValueNotifier<int>(0);
+  double? latitude;
+  double? longitude;
 
   List<FormPageModel> pages = [];
 
@@ -64,6 +69,60 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   bool isLoading = true;
 
+  Future<void> getLocation() async {
+    // If editing profile → ask user first
+    if (widget.isEdit) {
+      final shouldUpdate = await _showLocationUpdateDialog();
+
+      if (shouldUpdate != true) {
+        return;
+      }
+    }
+
+    final position = await LocationService.getUserLocation(context);
+
+    if (position != null) {
+      latitude = position.latitude;
+      longitude = position.longitude;
+      log("User location: Lat: $latitude, Lng: $longitude");
+
+      context.read<OnboardingFormCubit>().updateFields({
+        "latitude": latitude,
+        "longitude": longitude,
+      });
+    }
+  }
+
+  Future<bool?> _showLocationUpdateDialog() {
+    return showDialog<bool>(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          title: const Text("Update Location"),
+          content: const Text("Do you want to update your current location?"),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context, false);
+              },
+              child: const Text("No"),
+            ),
+
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pop(context, true);
+              },
+              child: const Text("Yes"),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   void initState() {
     super.initState();
@@ -75,6 +134,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       }
       isLoading = false;
       setState(() {});
+
+      await getLocation();
     });
   }
 

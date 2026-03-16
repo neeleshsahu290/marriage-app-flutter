@@ -142,25 +142,18 @@
   "remove": "Remove",
   "chatNow": "Chat Now",
   "revokeRequest": "Revoke request from sent",
-
- "height": "Height",
+  "height": "Height",
   "selectHeight": "Select height",
   "next": "Next",
   "back": "Back",
-
   "languages": "Languages",
   "done": "Done",
   "searchLanguage": "Search language",
-  "selectLanguages": "Select languages"
-,
-  "selectDate": "Select date"
-,
- "emailVerified": "Email verified successfully",
+  "selectLanguages": "Select languages",
+  "selectDate": "Select date",
+  "emailVerified": "Email verified successfully",
   "phoneVerified": "Phone verified successfully",
   "profileCreatedReady": "Profile created. You’re all set!",
-
-
-
   "habitsTitle": "Habits",
   "highlightsTitle": "Highlights",
   "him": "him",
@@ -174,6 +167,11 @@
   "dobLabel": "Date of Birth",
   "dobHint": "Select date",
   "dobError": "Date of birth is required",
+  "cityLabel": "City",
+  "cityHint": "Enter your city",
+  "cityError": "Please enter your city",
+  "countryHint": "Enter your country",
+  "countryError": "Please enter your country",
   "genderLabel": "Gender",
   "genderHint": "Select gender",
   "genderError": "Gender is required",
@@ -230,19 +228,14 @@
   "distanceHint": "Select maximum distance",
   "distanceError": "Please select distance",
   "selectHint": "Select",
-  
   "parentsStatusLabel": "Parents Status",
   "parentsStatusError": "Parents status is required",
-
   "preferredDistanceLabel": "Preferred Distance",
   "preferredDistanceHint": "Select maximum distance",
   "preferredDistanceError": "Please select a valid distance",
-
   "preferredMinEducationLabel": "Minimum Education Level",
   "preferredMinEducationHint": "Select minimum education level",
   "preferredMinEducationError": "Please select minimum education level",
-
-
   "male": "Male",
   "female": "Female",
   "within6Months": "Within 6 Months",
@@ -373,5 +366,44 @@
   "volunteering": "💬 Volunteering",
   "mindfulness": "🕯️ Mindfulness",
   "gardening": "🌿 Gardening",
-  "anyEducation": "Any education level"
+  "anyEducation": "Any education level",
+  "blockedIgnored": "Blocked / Ignored",
+  "blockedIgnoredSubtitle": "You haven't blocked or ignored any profiles yet",
+  "declinedRequests": "Declined Requests",
+  "viewProfilesYouOrTheyDeclined": "View profiles you declined or that declined you",
+  "viewBlockedProfiles": "Manage profiles you blocked or ignored",
+  "noBlockedProfiles": "No blocked profiles",
+  "blockedProfilesAppearHere": "Profiles you block will appear here",
+  "noIgnoredProfiles": "No ignored profiles",
+  "ignoredProfilesAppearHere": "Profiles you passed will appear here",
+  "unblockUser": "Unblock",
+  "undoPass": "Undo Pass",
+   "chat": "Chat",
+  "blockUser": "Block User",
+  "unblockAndChat": "Unblock & Chat",
+  "youBlockedUser": "You blocked this user",
+  "unblockToChat": "Unblock to continue chatting.",
+  "cannotSendMessages": "You cannot send messages",
+  "userBlockedYou": "This user has blocked you.",
+  "firstChatMessage": "Hello! It's nice to connect with you. I liked your profile.",
+    "subscriptionTitle": "Premium Plans",
+  "freeTrialText": "7 Days Free Trial Available",
+
+  "planMonthly": "Monthly",
+  "planSixMonths": "6 Months",
+  "planYearly": "1 Year",
+
+  "durationOneMonth": "1 Month",
+  "durationSixMonths": "6 Months",
+  "durationYear": "12 Months",
+
+  "bestLabel": "BEST",
+
+  "subscribeButton": "Subscribe",
+
+  "cancelAnytime": "Cancel anytime • Secure payment",
+   "unlimitedChat": "Unlimited chat",
+  "seeLikes": "See likes",
+  "priorityProfile": "Priority profile",
+  "moreMatches": "More matches"
 }

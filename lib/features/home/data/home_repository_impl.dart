@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:dio/dio.dart';
 import 'package:swan_match/core/constants/api_constants.dart';
 import 'package:swan_match/core/network/api_client.dart';
+import 'package:swan_match/core/services/subscription_manager.dart';
 import 'package:swan_match/core/storage/squlite_db_storage.dart';
 import 'package:swan_match/core/utils/pref_utils.dart';
 import 'package:swan_match/features/home/data/home_repository.dart';
@@ -14,10 +15,12 @@ class HomeRepositoryImpl implements HomeRepository {
   final ApiClient api;
 
   HomeRepositoryImpl(this.sqlite, this.api);
-
   @override
-  Future<List<User>> getRecommendedMatches(status) async {
-    return await sqlite.getProfiles(status: status);
+  Future<List<User>> getRecommendedMatches({
+    required String status,
+    bool? theyDeclined,
+  }) async {
+    return await sqlite.getProfiles(status: status, theyDeclined: theyDeclined);
   }
 
   @override
@@ -77,6 +80,7 @@ class HomeRepositoryImpl implements HomeRepository {
           status: MatchStatus.SENT.name,
           matchId: matchId,
         );
+        await SubscriptionManager.I.incrementSentRequests();
       }
     } on DioException catch (e) {
       throw Exception(e.message ?? 'Something went wrong');

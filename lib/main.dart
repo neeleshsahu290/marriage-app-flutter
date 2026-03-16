@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:swan_match/core/di/service_locator.dart';
 import 'package:swan_match/core/locale/locale_cubit.dart';
 import 'package:swan_match/core/locale/locale_state.dart';
@@ -7,8 +8,8 @@ import 'package:swan_match/core/locale/locale_state.dart';
 import 'package:swan_match/core/router/app_router.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:swan_match/core/services/stripe_payment_service.dart';
 import 'package:swan_match/core/theme/app_colors.dart';
-import 'package:swan_match/core/utils/utils.dart';
 import 'package:swan_match/features/setup/cubit/startup_cubit.dart';
 import 'package:swan_match/l10n/app_localizations.dart';
 
@@ -18,6 +19,7 @@ final GlobalKey<ScaffoldMessengerState> snackbarKey =
 BuildContext get globalContext => snackbarKey.currentContext!;
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await StripeService.instance.init();
 
   await setupDI(); // GetIt
   runApp(
@@ -66,6 +68,7 @@ class MarriageApp extends StatelessWidget {
 
               supportedLocales: const [
                 Locale('en'),
+                Locale('es'),
                 Locale('fr'),
                 Locale('ar'),
               ],

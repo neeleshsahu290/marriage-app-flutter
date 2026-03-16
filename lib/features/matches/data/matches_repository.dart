@@ -1,3 +1,4 @@
+import 'package:swan_match/features/chat/model/chat_model.dart';
 import 'package:swan_match/shared/models/user.dart';
 
 abstract class MatchRepository {
@@ -8,4 +9,6 @@ abstract class MatchRepository {
   Future<void> revokeRequest(String matchId);
   Future<void> passRequest(String matchId);
   Future<void> cancelRequest(String matchId);
+  Future<void> blockRequest(String matchId);
+  Future<ChatModel> createChat(String matchId, String userId);
 }

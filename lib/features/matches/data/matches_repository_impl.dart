@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:swan_match/core/constants/api_constants.dart';
 import 'package:swan_match/core/storage/squlite_db_storage.dart';
+import 'package:swan_match/features/chat/model/chat_model.dart';
 import 'package:swan_match/features/matches/data/matches_repository.dart';
 import 'package:swan_match/match_status.dart';
 import 'package:swan_match/shared/models/user.dart';
@@ -92,6 +93,37 @@ class MatchRepositoryImpl implements MatchRepository {
 
       await sqlite.changeMatchStatus(
         status: MatchStatus.PASS.name,
+        matchId: matchId,
+      );
+    } on DioException catch (e) {
+      throw Exception(e.message ?? 'Something went wrong');
+    }
+  }
+
+  @override
+  Future<ChatModel> createChat(String matchId, String userId) async {
+    try {
+      final response = await api.post(
+        ApiConstants.createConversation,
+        data: {"match_id": matchId, "user_id": userId},
+      );
+
+      final data = response.data["data"];
+
+      return ChatModel.fromJson(data);
+    } on DioException catch (e) {
+      throw Exception(e.message ?? 'Something went wrong');
+    }
+  }
+
+  @override
+  Future<void> blockRequest(String matchId) async {
+    try {
+      await api.put(ApiConstants.blockRequest, data: {"match_id": matchId});
+
+      await sqlite.changeMatchStatus(
+        status: MatchStatus.BLOCKED.name,
+
         matchId: matchId,
       );
     } on DioException catch (e) {

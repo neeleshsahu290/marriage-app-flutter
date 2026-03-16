@@ -5,6 +5,7 @@ import 'package:swan_match/core/constants/asset_constants.dart';
 import 'package:swan_match/core/router/route_names.dart';
 import 'package:swan_match/core/theme/app_colors.dart';
 import 'package:swan_match/core/utils/extensions.dart';
+import 'package:swan_match/features/subscription/presentation/widgets/show_premium_dilog.dart';
 import 'package:swan_match/shared/widgets/common/custom_app_bar.dart';
 import 'package:swan_match/shared/widgets/my_text.dart';
 
@@ -97,6 +98,17 @@ class BottomNavScaffold extends StatelessWidget {
           color: const Color.fromARGB(255, 247, 17, 74),
         ),
         actionsList: [
+          GestureDetector(
+            onTap: () {
+              context.push(RouteNames.subscriptionPlan);
+            },
+            child: const Icon(
+              Icons.workspace_premium_outlined,
+              color: AppColors.primary,
+              size: 34,
+            ),
+          ),
+          SizedBox(width: 10),
           GestureDetector(
             onTap: () {
               context.push(RouteNames.settings);

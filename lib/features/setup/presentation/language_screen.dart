@@ -23,7 +23,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
   void initState() {
     languages = [
       Language(key: 'en', name: 'English', flag: '🇺🇸'),
-      // Language(key: 'es', name: 'Spanish', flag: '🇪🇸'),
+      Language(key: 'es', name: 'Spanish', flag: '🇪🇸'),
       Language(key: 'fr', name: 'Français', flag: '🇫🇷'),
       Language(key: 'ar', name: 'العربية', flag: '🇸🇦'),
     ];

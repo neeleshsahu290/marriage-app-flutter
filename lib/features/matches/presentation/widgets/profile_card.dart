@@ -2,19 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:swan_match/core/constants/asset_constants.dart';
 import 'package:swan_match/core/router/route_names.dart';
+import 'package:swan_match/core/services/subscription_manager.dart';
 import 'package:swan_match/core/theme/app_colors.dart';
 import 'package:swan_match/core/utils/extensions.dart';
 import 'package:swan_match/features/home/cubit/home_cubit.dart';
+import 'package:swan_match/features/matches/cubit/blocked_ignored_cubit.dart';
+import 'package:swan_match/features/matches/cubit/matches_cubit.dart';
 import 'package:swan_match/features/matches/presentation/widgets/image_section_card.dart';
-import 'package:swan_match/features/matches/provider/matches_cubit.dart';
+import 'package:swan_match/features/subscription/presentation/widgets/show_premium_dilog.dart';
 import 'package:swan_match/match_status.dart';
 import 'package:swan_match/shared/models/user.dart';
 import 'package:swan_match/shared/widgets/box/tag_chip.dart';
+import 'package:swan_match/shared/widgets/loaders/app_loader.dart';
 import 'package:swan_match/shared/widgets/my_text.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 
 class ProfileCard extends StatelessWidget {
   final User user;
@@ -22,110 +24,119 @@ class ProfileCard extends StatelessWidget {
 
   const ProfileCard({super.key, required this.user, required this.cardType});
 
-  // ---------------- TAG BUILDER ----------------
-
   List<String> _buildTags() {
     return [
       user.profession ?? "",
       user.educationLevel ?? "",
       user.heightCm != null ? "${user.heightCm} cm" : "",
       user.maritalStatus ?? "",
-      user.personalityTraits.isNotEmpty ? user.personalityTraits.first : "",
-
-      if (user.habits.isNotEmpty) user.habits[0],
-      if (user.habits.length > 1) user.habits[1],
-
+      if (user.personalityTraits.isNotEmpty) user.personalityTraits.first,
+      if (user.habits.isNotEmpty) user.habits.first,
       if (user.hobbies.isNotEmpty) user.hobbies.first,
     ].where((e) => e.isNotEmpty).toList();
   }
 
-  // ---------------- MAIN UI ----------------
-
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        context.push(RouteNames.matchDetails, extra: user);
-      },
-      child: SizedBox.expand(
-        child: Container(
-          margin: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: AppColors.cardBackground,
-            borderRadius: BorderRadius.circular(20),
-            boxShadow: const [
-              BoxShadow(
-                blurRadius: 10,
-                color: Colors.black26,
-                offset: Offset(0, 8),
-              ),
-            ],
-          ),
-          child: Column(
-            children: [
-              ImageSectionCard(
-                imageUrl: user.profilePhotos.isNotEmpty
-                    ? user.profilePhotos.first
-                    : "",
-                status: user.photoVisibility ?? "visible_to_matches",
-              ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
 
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 12,
+        return GestureDetector(
+          onTap: () {
+            context.push(RouteNames.matchDetails, extra: user);
+          },
+          child: Container(
+            margin: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: AppColors.cardBackground,
+              borderRadius: BorderRadius.circular(20),
+              boxShadow: const [
+                BoxShadow(
+                  blurRadius: 10,
+                  color: Colors.black26,
+                  offset: Offset(0, 8),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(height: 1.h),
+              ],
+            ),
+            child: Column(
+              children: [
+                /// IMAGE
+                ImageSectionCard(
+                  imageUrl: user.profilePhotos.isNotEmpty
+                      ? user.profilePhotos.first
+                      : "",
+                  status: user.photoVisibility ?? "visible_to_matches",
+                ),
 
-                    MyText(
-                      text: user.fullName ?? "",
-                      fontSize: 22,
-                      fontWeight: FontWeight.w600,
-                    ),
-
-                    if (user.location != null) MyText(text: user.location!),
-
-                    SizedBox(height: 1.h),
-
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 6,
-                      children: _buildTags()
-                          .take(cardType == CardType.recieved ? 4 : 6)
-                          .map((tag) => TagChip(tag))
-                          .toList(),
-                    ),
-
-                    SizedBox(height: 2.h),
-
-                    _buildCardByType(context),
-
-                    SizedBox(height: 2.h),
-
-                    Align(
-                      alignment: Alignment.center,
-                      child: MyText(
-                        text: context.tr.whyThisMatch,
-                        textAlignment: TextAlign.center,
-                        color: const Color.fromARGB(255, 237, 122, 151),
-                        fontSize: 14,
+                /// CONTENT
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 12,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      /// NAME
+                      MyText(
+                        text: user.fullName ?? "",
+                        fontSize: width * 0.055,
                         fontWeight: FontWeight.w600,
                       ),
-                    ),
-                  ],
+
+                      const SizedBox(height: 4),
+
+                      /// LOCATION
+                      if (user.city != null || user.country != null)
+                        MyText(
+                          text: [
+                            if (user.city != null && user.city!.isNotEmpty)
+                              user.city,
+                            if (user.country != null &&
+                                user.country!.isNotEmpty)
+                              user.country,
+                          ].join(", "),
+                        ),
+
+                      const SizedBox(height: 10),
+
+                      /// TAGS
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        children: _buildTags()
+                            .take(cardType == CardType.recieved ? 4 : 6)
+                            .map((tag) => TagChip(tag))
+                            .toList(),
+                      ),
+
+                      const SizedBox(height: 16),
+
+                      /// BUTTONS
+                      _buildCardByType(context),
+
+                      const SizedBox(height: 12),
+
+                      Align(
+                        alignment: Alignment.center,
+                        child: MyText(
+                          text: context.tr.whyThisMatch,
+                          textAlignment: TextAlign.center,
+                          color: const Color(0xFFED7A97),
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
-
-  // ---------------- CARD TYPE SWITCH ----------------
 
   Widget _buildCardByType(BuildContext context) {
     switch (cardType) {
@@ -141,17 +152,22 @@ class ProfileCard extends StatelessWidget {
                 },
               ),
             ),
-            SizedBox(width: 5.w),
+            const SizedBox(width: 10),
             Expanded(
               child: _outlineButton(
                 icon: AssetConstants.relationshipIcon,
                 text: context.tr.interested,
                 isDark: true,
-                onClick: () {
-                  context.read<HomeCubit>().sendRequest(
-                    user.matchId ?? "",
-                    user.userId ?? "",
-                  );
+                onClick: () async {
+                  bool canSend = SubscriptionManager.I.canSendRequest();
+                  if (canSend) {
+                    context.read<HomeCubit>().sendRequest(
+                      user.matchId ?? "",
+                      user.userId ?? "",
+                    );
+                  } else {
+                    showPremiumPaymentDialog(context);
+                  }
                 },
               ),
             ),
@@ -160,6 +176,7 @@ class ProfileCard extends StatelessWidget {
 
       case CardType.recieved:
         return Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
             Row(
               children: [
@@ -174,7 +191,7 @@ class ProfileCard extends StatelessWidget {
                     },
                   ),
                 ),
-                SizedBox(width: 5.w),
+                const SizedBox(width: 10),
                 Expanded(
                   child: _outlineButton(
                     icon: AssetConstants.relationshipIcon,
@@ -189,12 +206,37 @@ class ProfileCard extends StatelessWidget {
                 ),
               ],
             ),
-            SizedBox(height: 2.h),
+            const SizedBox(height: 12),
             _outlineButton(
               icon: AssetConstants.chatIcon,
               text: context.tr.acceptAndChat,
-              onClick: () {
-                context.read<MatchesCubit>().acceptRequest(user.matchId ?? "");
+              onClick: () async {
+                bool has = SubscriptionManager.I.hasActiveSubscription();
+                if (!has) {
+                  showPremiumPaymentDialog(context);
+                  return;
+                }
+                showCustomProgressDialog(context, message: "Loading chat...");
+
+                final chat = await context.read<MatchesCubit>().acceptAndChat(
+                  user.matchId ?? "",
+                  user.userId ?? "",
+                );
+
+                if (context.mounted) {
+                  dismissCustomProgressDialog(context);
+                }
+
+                if (chat == null) return;
+
+                context.push(
+                  RouteNames.chatItem,
+                  extra: {
+                    "conversationId": chat.conversationId,
+                    "userId": chat.userId,
+                    "matchId": chat.matchId,
+                  },
+                );
               },
             ),
           ],
@@ -214,11 +256,41 @@ class ProfileCard extends StatelessWidget {
                 },
               ),
             ),
-            SizedBox(width: 5.w),
+            const SizedBox(width: 10),
             Expanded(
               child: _outlineButton(
                 icon: AssetConstants.chatIcon,
                 text: context.tr.chatNow,
+                onClick: () async {
+                  bool has = SubscriptionManager.I.hasActiveSubscription();
+                  if (!has) {
+                    showPremiumPaymentDialog(context);
+                    return;
+                  }
+                  showCustomProgressDialog(context, message: "Loading chat...");
+
+                  final chat = await context
+                      .read<MatchesCubit>()
+                      .createConversation(
+                        user.matchId ?? "",
+                        user.userId ?? "",
+                      );
+
+                  if (context.mounted) {
+                    dismissCustomProgressDialog(context);
+                  }
+
+                  if (chat == null) return;
+
+                  context.push(
+                    RouteNames.chatItem,
+                    extra: {
+                      "conversationId": chat.conversationId,
+                      "userId": chat.userId,
+                      "matchId": chat.matchId,
+                    },
+                  );
+                },
               ),
             ),
           ],
@@ -232,10 +304,31 @@ class ProfileCard extends StatelessWidget {
             context.read<MatchesCubit>().cancelRequest(user.matchId ?? "");
           },
         );
+
+      case CardType.blocked:
+        return _outlineButton(
+          icon: AssetConstants.relationshipIcon,
+          text: context.tr.unblockUser,
+          onClick: () {
+            context.read<BlockedIgnoredCubit>().acceptRequest(
+              user.matchId ?? "",
+            );
+          },
+        );
+
+      case CardType.passed:
+        return _outlineButton(
+          icon: AssetConstants.relationshipIcon,
+          text: context.tr.unblockUser,
+          onClick: () {
+            context.read<BlockedIgnoredCubit>().sendRequest(
+              user.matchId ?? "",
+              user.userId ?? "",
+            );
+          },
+        );
     }
   }
-
-  // ---------------- BUTTON ----------------
 
   Widget _outlineButton({
     required String text,
@@ -248,22 +341,23 @@ class ProfileCard extends StatelessWidget {
       style: OutlinedButton.styleFrom(
         backgroundColor: isDark ? AppColors.primary : AppColors.cardBackground,
         side: BorderSide(
-          width: 1.5,
+          width: 1.2,
           color: isDark ? AppColors.primary : const Color(0xFFABACAF),
         ),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        padding: const EdgeInsets.all(10),
+        padding: const EdgeInsets.symmetric(vertical: 12),
       ),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           SvgPicture.asset(
             icon,
-            height: icon == AssetConstants.closeIcon ? 12 : 20,
-            width: icon == AssetConstants.closeIcon ? 12 : 20,
+            height: 18,
+            width: 18,
             color: isDark ? AppColors.textInverse : AppColors.textPrimary,
           ),
           const SizedBox(width: 6),
-          Expanded(
+          Flexible(
             child: MyText(
               text: text,
               textAlignment: TextAlign.center,

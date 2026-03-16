@@ -23,4 +23,9 @@ class PrefNames {
   static const onboardingCompleted = 'onboarding_completed';
 
   static const marriagePriority = 'marriage_priority';
+
+  static const subscriptionActive = "subscription_active";
+  static const subscriptionPlan = "subscription_plan";
+  static const subscriptionExpire = "subscription_expire";
+  static const sentRequests = "sent_requests";
 }

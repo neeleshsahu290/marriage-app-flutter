@@ -1,5 +1,6 @@
 // ignore: depend_on_referenced_packages
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:swan_match/core/storage/app_prefs.dart';
 import 'package:swan_match/core/storage/pref_names.dart';
 import 'network_exceptions.dart';
@@ -41,9 +42,12 @@ class ApiInterceptor extends Interceptor {
     final uri = err.requestOptions.uri;
     final errorData = err.response?.data;
 
-    print('❌ ERROR [$statusCode] $uri');
-    print('📛 MESSAGE: ${err.message}');
-    print('📦 RESPONSE: $errorData');
+    if (kDebugMode) {
+      print('❌ ERROR [$statusCode] $uri');
+      print('📛 MESSAGE: ${err.message}');
+      print('📦 RESPONSE: $errorData');
+    }
+
     final networkException = NetworkExceptions.fromDioError(err);
 
     handler.reject(

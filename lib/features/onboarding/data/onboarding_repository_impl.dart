@@ -6,7 +6,7 @@ import 'package:swan_match/core/constants/api_constants.dart';
 import 'package:swan_match/core/network/api_client.dart';
 import 'package:swan_match/core/storage/app_prefs.dart';
 import 'package:swan_match/core/storage/pref_names.dart';
-import 'package:swan_match/core/utils/date_utils.dart' show DateUtils;
+import 'package:swan_match/core/utils/date_utils.dart' show DateUtil, DateUtils;
 import 'package:swan_match/core/utils/height_utils.dart';
 import 'package:swan_match/features/onboarding/data/onboarding_repository.dart';
 
@@ -145,6 +145,8 @@ class OnboardingRepositoryImpl implements OnboardingRepository {
       "profile_photos",
       "habits",
       "marriage_priority",
+      "city",
+      "country",
     };
 
     //  Filter only allowed fields

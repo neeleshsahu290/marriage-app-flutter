@@ -512,6 +512,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dobError => 'تاريخ الميلاد مطلوب';
 
   @override
+  String get cityLabel => 'المدينة';
+
+  @override
+  String get cityHint => 'أدخل مدينتك';
+
+  @override
+  String get cityError => 'يرجى إدخال مدينتك';
+
+  @override
+  String get countryHint => 'أدخل دولتك';
+
+  @override
+  String get countryError => 'يرجى إدخال دولتك';
+
+  @override
   String get genderLabel => 'الجنس';
 
   @override
@@ -1095,4 +1110,106 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get anyEducation => 'أي مستوى تعليمي';
+
+  @override
+  String get blockedIgnored => 'المحظور / المتجاهل';
+
+  @override
+  String get blockedIgnoredSubtitle => 'لم تقم بحظر أو تجاهل أي ملفات شخصية بعد';
+
+  @override
+  String get declinedRequests => 'الطلبات المرفوضة';
+
+  @override
+  String get viewProfilesYouOrTheyDeclined => 'عرض الملفات الشخصية التي رفضتها أو التي رفضتك';
+
+  @override
+  String get viewBlockedProfiles => 'إدارة الملفات الشخصية التي قمت بحظرها أو تجاهلها';
+
+  @override
+  String get noBlockedProfiles => 'لا توجد ملفات شخصية محظورة';
+
+  @override
+  String get blockedProfilesAppearHere => 'ستظهر الملفات الشخصية التي قمت بحظرها هنا';
+
+  @override
+  String get noIgnoredProfiles => 'لا توجد ملفات شخصية متجاهلة';
+
+  @override
+  String get ignoredProfilesAppearHere => 'ستظهر الملفات الشخصية التي قمت بتجاهلها هنا';
+
+  @override
+  String get unblockUser => 'إلغاء الحظر';
+
+  @override
+  String get undoPass => 'إلغاء التجاهل';
+
+  @override
+  String get chat => 'الدردشة';
+
+  @override
+  String get blockUser => 'حظر المستخدم';
+
+  @override
+  String get unblockAndChat => 'إلغاء الحظر والدردشة';
+
+  @override
+  String get youBlockedUser => 'لقد قمت بحظر هذا المستخدم';
+
+  @override
+  String get unblockToChat => 'قم بإلغاء الحظر للمتابعة في الدردشة.';
+
+  @override
+  String get cannotSendMessages => 'لا يمكنك إرسال رسائل';
+
+  @override
+  String get userBlockedYou => 'قام هذا المستخدم بحظرك.';
+
+  @override
+  String get firstChatMessage => 'مرحبًا! سعيد بالتواصل معك. أعجبني ملفك الشخصي.';
+
+  @override
+  String get subscriptionTitle => 'الخطط المميزة';
+
+  @override
+  String get freeTrialText => 'تجربة مجانية لمدة 7 أيام';
+
+  @override
+  String get planMonthly => 'شهري';
+
+  @override
+  String get planSixMonths => '6 أشهر';
+
+  @override
+  String get planYearly => 'سنة واحدة';
+
+  @override
+  String get durationOneMonth => 'شهر واحد';
+
+  @override
+  String get durationSixMonths => '6 أشهر';
+
+  @override
+  String get durationYear => '12 شهر';
+
+  @override
+  String get bestLabel => 'الأفضل';
+
+  @override
+  String get subscribeButton => 'اشترك';
+
+  @override
+  String get cancelAnytime => 'يمكن الإلغاء في أي وقت • دفع آمن';
+
+  @override
+  String get unlimitedChat => 'دردشة غير محدودة';
+
+  @override
+  String get seeLikes => 'عرض الإعجابات';
+
+  @override
+  String get priorityProfile => 'أولوية في الظهور';
+
+  @override
+  String get moreMatches => 'مطابقات أكثر';
 }

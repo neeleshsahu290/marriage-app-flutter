@@ -1,15 +1,5 @@
 part of 'auth_cubit.dart';
 
-// enum AuthStatus {
-//   initial,
-//   loading,
-//   otpSent,
-//   otpVerified,
-//   authenticated,
-//   userCreated,
-//   error,
-// }
-
 class AuthState {
   final String email;
   final String phone;

@@ -24,4 +24,18 @@ abstract class AuthRepository {
 
     required String password,
   });
+
+  Future<void> sendForgotOtp({String? email, String? phone});
+
+  Future<void> verifyForgotOtp({
+    String? email,
+    String? phone,
+    required String otp,
+  });
+
+  Future<void> changePassword({
+    String? email,
+    String? phone,
+    required String password,
+  });
 }

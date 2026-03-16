@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:swan_match/core/constants/asset_constants.dart';
 import 'package:swan_match/core/theme/app_colors.dart';
 import 'package:swan_match/shared/widgets/my_text.dart';
 
@@ -141,6 +142,7 @@ class PrimaryTextField extends StatelessWidget {
       suffixIconConstraints: isPasswordField
           ? const BoxConstraints(minHeight: 40.0)
           : const BoxConstraints(minWidth: 0, minHeight: 40.0),
+
       //   prefixIconConstraints: const BoxConstraints(
       //     maxHeight: 20,
       //     maxWidth: 36,
@@ -167,19 +169,20 @@ class PrimaryTextField extends StatelessWidget {
       //           ),
       //         )
       //       : null,
-
-      //   suffixIcon: isPasswordField
-      //       ? Container(
-      //           width: 24,
-      //           margin: const EdgeInsets.only(right: 10.0),
-      //           child: InkWell(
-      //             onTap: onSuffixIconTap,
-      //             child: SvgPicture.asset(
-      //               obscureText ? passwordHiddenIcon : passwordVisibleIcon,
-      //             ),
-      //           ),
-      //         )
-      //       : const SizedBox(),
+      suffixIcon: isPasswordField
+          ? Container(
+              width: 24,
+              margin: const EdgeInsets.only(right: 10.0),
+              child: InkWell(
+                onTap: onSuffixIconTap,
+                child: SvgPicture.asset(
+                  obscureText
+                      ? AssetConstants.hideIcon
+                      : AssetConstants.unHideIcon,
+                ),
+              ),
+            )
+          : const SizedBox(),
     );
   }
 }

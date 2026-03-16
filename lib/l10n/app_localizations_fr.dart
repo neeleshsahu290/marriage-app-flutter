@@ -512,6 +512,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get dobError => 'La date de naissance est requise';
 
   @override
+  String get cityLabel => 'Ville';
+
+  @override
+  String get cityHint => 'Entrez votre ville';
+
+  @override
+  String get cityError => 'Veuillez entrer votre ville';
+
+  @override
+  String get countryHint => 'Entrez votre pays';
+
+  @override
+  String get countryError => 'Veuillez entrer votre pays';
+
+  @override
   String get genderLabel => 'Genre';
 
   @override
@@ -1095,4 +1110,106 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get anyEducation => 'Tout niveau d\'éducation';
+
+  @override
+  String get blockedIgnored => 'Bloqués / Ignorés';
+
+  @override
+  String get blockedIgnoredSubtitle => 'Vous n\'avez encore bloqué ou ignoré aucun profil';
+
+  @override
+  String get declinedRequests => 'Demandes refusées';
+
+  @override
+  String get viewProfilesYouOrTheyDeclined => 'Voir les profils que vous avez refusés ou qui vous ont refusé';
+
+  @override
+  String get viewBlockedProfiles => 'Gérer les profils que vous avez bloqués ou ignorés';
+
+  @override
+  String get noBlockedProfiles => 'Aucun profil bloqué';
+
+  @override
+  String get blockedProfilesAppearHere => 'Les profils que vous bloquez apparaîtront ici';
+
+  @override
+  String get noIgnoredProfiles => 'Aucun profil ignoré';
+
+  @override
+  String get ignoredProfilesAppearHere => 'Les profils que vous avez ignorés apparaîtront ici';
+
+  @override
+  String get unblockUser => 'Débloquer';
+
+  @override
+  String get undoPass => 'Annuler l’ignoré';
+
+  @override
+  String get chat => 'Discussion';
+
+  @override
+  String get blockUser => 'Bloquer l\'utilisateur';
+
+  @override
+  String get unblockAndChat => 'Débloquer et discuter';
+
+  @override
+  String get youBlockedUser => 'Vous avez bloqué cet utilisateur';
+
+  @override
+  String get unblockToChat => 'Débloquez pour continuer à discuter.';
+
+  @override
+  String get cannotSendMessages => 'Vous ne pouvez pas envoyer de messages';
+
+  @override
+  String get userBlockedYou => 'Cet utilisateur vous a bloqué.';
+
+  @override
+  String get firstChatMessage => 'Bonjour ! Ravi de discuter avec vous. J\'ai aimé votre profil.';
+
+  @override
+  String get subscriptionTitle => 'Plans Premium';
+
+  @override
+  String get freeTrialText => 'Essai gratuit de 7 jours';
+
+  @override
+  String get planMonthly => 'Mensuel';
+
+  @override
+  String get planSixMonths => '6 Mois';
+
+  @override
+  String get planYearly => '1 An';
+
+  @override
+  String get durationOneMonth => '1 Mois';
+
+  @override
+  String get durationSixMonths => '6 Mois';
+
+  @override
+  String get durationYear => '12 Mois';
+
+  @override
+  String get bestLabel => 'MEILLEUR';
+
+  @override
+  String get subscribeButton => 'S\'abonner';
+
+  @override
+  String get cancelAnytime => 'Annulez à tout moment • Paiement sécurisé';
+
+  @override
+  String get unlimitedChat => 'Chat illimité';
+
+  @override
+  String get seeLikes => 'Voir les likes';
+
+  @override
+  String get priorityProfile => 'Profil prioritaire';
+
+  @override
+  String get moreMatches => 'Plus de correspondances';
 }

@@ -3,6 +3,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:swan_match/core/utils/extensions.dart';
 import 'package:swan_match/core/utils/utils.dart';
+import 'package:swan_match/core/utils/validator_utils.dart';
 import 'package:swan_match/features/auth/data/auth_repository.dart';
 
 import '../../../main.dart';
@@ -101,35 +102,77 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
-  // Login Flow (Step 1 → Send OTP)
-  // Future<void> sendLoginOtp(String identifier) async {
-  //   emit(state.copyWith(status: AuthStatus.loading));
-  //   try {
-  //     await repository.sendLoginOtp(identifier);
-  //     emit(
-  //       state.copyWith(status: AuthStatus.otpSent, message: 'Login OTP sent'),
-  //     );
-  //   } catch (e) {
-  //     emit(state.copyWith(status: AuthStatus.error, message: e.toString()));
-  //   }
-  // }
+  Future<bool> sendForgotEmailOrPhone(String value) async {
+    try {
+      final type = ValidatorUtils.checkIdentifier(value);
 
-  // // Login Flow (Step 2 → Verify OTP + Password)
-  // Future<void> loginWithPassword({
-  //   required String identifier,
-  //   required String otp,
-  //   required String password,
-  // }) async {
-  //   emit(state.copyWith(status: AuthStatus.loading));
-  //   try {
-  //     final token = await repository.loginWithPassword(
-  //       identifier: identifier,
-  //       otp: otp,
-  //       password: password,
-  //     );
-  //     emit(state.copyWith(status: AuthStatus.authenticated, token: token));
-  //   } catch (e) {
-  //     emit(state.copyWith(status: AuthStatus.error, message: e.toString()));
-  //   }
-  // }
+      if (type == IdentifierType.email) {
+        return await sendForgotOtp(email: value);
+      }
+
+      if (type == IdentifierType.phone) {
+        return await sendForgotOtp(phone: value);
+      }
+
+      Utils.showError("Enter valid email or phone");
+      return false;
+    } catch (e) {
+      Utils.showError(e.toString());
+      return false;
+    }
+  }
+
+  // SEND FORGOT OTP
+  Future<bool> sendForgotOtp({String? email, String? phone}) async {
+    try {
+      await repository.sendForgotOtp(email: email, phone: phone);
+
+      emit(
+        state.copyWith(
+          email: email ?? state.email,
+          phone: phone ?? state.phone,
+        ),
+      );
+
+      return true;
+    } catch (e) {
+      Utils.showError(e.toString());
+      return false;
+    }
+  }
+
+  // VERIFY FORGOT OTP
+  Future<bool> verifyForgotOtp({required String otp}) async {
+    try {
+      await repository.verifyForgotOtp(
+        email: state.email,
+        phone: state.phone,
+        otp: otp,
+      );
+
+      Utils.showSuccess("OTP verified");
+
+      return true;
+    } catch (e) {
+      Utils.showError(e.toString());
+      return false;
+    }
+  }
+
+  Future<bool> changePassword(String password) async {
+    try {
+      await repository.changePassword(
+        email: state.email,
+        phone: state.phone,
+        password: password,
+      );
+
+      Utils.showSuccess("Password changed");
+
+      return true;
+    } catch (e) {
+      Utils.showError(e.toString());
+      return false;
+    }
+  }
 }

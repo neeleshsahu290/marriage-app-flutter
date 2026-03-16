@@ -22,6 +22,11 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+<string>We use your location to find matches near you.</string>
+
+<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+<string>Location is needed to improve your match suggestions.</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>

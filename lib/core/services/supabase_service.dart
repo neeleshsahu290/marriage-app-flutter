@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:swan_match/core/constants/app_constants.dart';
 
@@ -33,7 +34,9 @@ class SupabaseService {
 
       return _client.storage.from(bucket).getPublicUrl(path);
     } catch (e) {
-      print("Supabase upload error: $e");
+      if (kDebugMode) {
+        print("Supabase upload error: $e");
+      }
       return null;
     }
   }
@@ -65,7 +68,9 @@ class SupabaseService {
       await _client.storage.from(bucket).remove([path]);
       return true;
     } catch (e) {
-      print("Delete error: $e");
+      if (kDebugMode) {
+        print("Delete error: $e");
+      }
       return false;
     }
   }
@@ -94,7 +99,9 @@ class SupabaseService {
 
       return _client.storage.from(bucket).getPublicUrl(path);
     } catch (e) {
-      print("Upload error: $e");
+      if (kDebugMode) {
+        print("Upload error: $e");
+      }
       return null;
     }
   }

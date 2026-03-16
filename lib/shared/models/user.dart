@@ -4,9 +4,12 @@ class User {
   User({
     required this.matchId,
     required this.status,
+    required this.actionBy,
     required this.userId,
     required this.fullName,
     required this.location,
+    required this.city,
+    required this.country,
     required this.dob,
     required this.gender,
     required this.heightCm,
@@ -48,9 +51,13 @@ class User {
 
   final String? matchId;
   final String? status;
+  final String? actionBy;
+
   final String? userId;
   final String? fullName;
   final String? location;
+  final String? city;
+  final String? country;
 
   final DateTime? dob;
   final String? gender;
@@ -101,9 +108,12 @@ class User {
     return User(
       matchId: json["match_id"],
       status: json["status"],
+      actionBy: json["action_by"],
       userId: json["user_id"],
       fullName: json["full_name"],
       location: json["location"],
+      city: json["city"],
+      country: json["country"],
       dob: DateTime.tryParse(json["dob"] ?? ""),
       gender: json["gender"],
       heightCm: json["height_cm"].toString(),
@@ -175,9 +185,13 @@ class User {
     return User(
       matchId: map["match_id"],
       status: map["status"],
+      actionBy: map["action_by"],
       userId: map["user_id"],
       fullName: map["full_name"],
       location: map["location"],
+
+      city: map["city"],
+      country: map["country"],
       dob: DateTime.tryParse(map["dob"] ?? ""),
       gender: map["gender"],
       heightCm: map["height_cm"],
@@ -265,9 +279,12 @@ class User {
     return {
       "match_id": matchId,
       "status": status,
+      "action_by": actionBy,
       "user_id": userId,
       "full_name": fullName,
       "location": location,
+      "city": city,
+      "country": country,
       "dob": dob?.toIso8601String(),
       "gender": gender,
       "height_cm": heightCm,
@@ -312,9 +329,12 @@ class User {
     return {
       "match_id": matchId,
       "status": status,
+      "action_by": actionBy,
       "user_id": userId,
       "full_name": fullName,
       "location": location,
+      "city": city,
+      "country": country,
       "dob": dob?.toIso8601String(),
       "gender": gender,
       "height_cm": heightCm,
@@ -363,7 +383,7 @@ class User {
 
   @override
   String toString() {
-    return "$matchId, $status, $userId, $fullName, $dob, $gender, $heightCm, "
+    return "$matchId, $status, $userId, $fullName, $dob, $gender, $heightCm, $city, $country "
         "$religion, $religiousFaith, $languagesKnown, $bio, $maritalStatus, "
         "$hasChildren, $familyType, $parentsStatus, $educationLevel, "
         "$profession, $personalityTraits, $hobbies, $profilePhotos, "

@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:swan_match/core/storage/squlite_db_storage.dart';
 import 'package:swan_match/features/home/data/home_repository.dart';
@@ -27,7 +25,7 @@ class HomeCubit extends Cubit<HomeState> {
       await Future.delayed(Duration(milliseconds: 200));
       isLoaded = true;
 
-      final matches = await repository.getRecommendedMatches(status);
+      final matches = await repository.getRecommendedMatches(status: status);
 
       if (matches.isEmpty) {
         emit(state.copyWith(status: HomeStatus.empty, matches: []));

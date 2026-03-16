@@ -2,10 +2,16 @@ class ApiConstants {
   ApiConstants._();
 
   static const bool isProd = true;
+  // static const String host = isProd
+  //     ? "marriage-app-backend.onrender.com"
+  //     : "192.168.29.39:4000";
+  static const String host = isProd
+      ? 'https://marriage-app-backend.onrender.com'
+      : 'http://192.168.29.104:4000';
 
-  static const String baseUrl = isProd
-      ? 'https://marriage-app-backend.onrender.com/api'
-      : 'http://192.168.29.252:4000/api';
+  static String get apiBase => "$host/api";
+
+  static String get socketBase => host;
 
   static const String loginEndpoint = '/auth/login';
   static const String registerEndpoint = '/auth/register';
@@ -17,6 +23,11 @@ class ApiConstants {
 
   static const String sendPhoneOtp = "/auth/send-phone-otp";
   static const String verifyPhoneOtp = "/auth/verify-phone-otp";
+
+  static const String sendForgotOtp = "/auth/send-forgot-otp";
+  static const String verifyForgotOtp = "/auth/verify-forgot-otp";
+
+  static const String changePassword = "/auth/change-password";
 
   static const String getAllMatches = "/matches/all";
 
@@ -36,4 +47,15 @@ class ApiConstants {
   static String saveProfile = "/users/profile";
 
   static String updatePreferences = "/users/preferences";
+
+  static String createConversation = "/chats/create";
+  static String getConversationsList = "/chats/list";
+
+  static String getMessages = "/chats/messages";
+
+  static const createSubscription = "/subscription/create-subscription";
+
+  static const checkSubscription = "/subscription/check-subscription";
+
+  static const cancelSubscription = "/subscription/cancel-subscription";
 }

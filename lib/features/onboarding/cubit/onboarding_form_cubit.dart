@@ -197,4 +197,10 @@ class OnboardingFormCubit extends Cubit<OnboardingFormState> {
 
     emit(state.copyWith(values: formValues, errorData: errors));
   }
+
+  void updateFields(Map<String, dynamic> data) {
+    final updatedValues = Map<String, dynamic>.from(state.values)..addAll(data);
+
+    emit(state.copyWith(values: updatedValues));
+  }
 }

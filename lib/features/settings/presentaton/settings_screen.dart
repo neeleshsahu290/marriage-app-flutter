@@ -147,22 +147,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 align: TextAlign.start,
                 text: context.tr.logout,
                 onPressed: () async {
-                  await context.read<StartupCubit>().logout();
+                  await context.read<StartupCubit>().logout(context);
                 },
               ),
 
               const SizedBox(height: 20),
 
-              OutlineButton(
-                svgIcon: AssetConstants.deleteIcon,
-                textColor: AppColors.primary,
-                align: TextAlign.start,
-                text: context.tr.deleteAccount,
-                borderColor: AppColors.primary,
-                onPressed: () {
-                  context.push(RouteNames.preferenceSection);
-                },
-              ),
+              // OutlineButton(
+              //   svgIcon: AssetConstants.deleteIcon,
+              //   textColor: AppColors.primary,
+              //   align: TextAlign.start,
+              //   text: context.tr.deleteAccount,
+              //   borderColor: AppColors.primary,
+              //   onPressed: () {
+              //     context.push(RouteNames.preferenceSection);
+              //   },
+              // ),
             ],
           ),
         ),

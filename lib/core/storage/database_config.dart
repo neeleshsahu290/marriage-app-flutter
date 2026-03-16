@@ -10,6 +10,8 @@ CREATE TABLE recommended_matches (
   match_id TEXT PRIMARY KEY,
 
   status TEXT NOT NULL,
+    action_by TEXT,
+
   user_id TEXT NOT NULL,
 
   is_sent_by_me INTEGER,
@@ -17,6 +19,8 @@ CREATE TABLE recommended_matches (
 
   full_name TEXT,
   location TEXT,
+   city TEXT,
+  country TEXT,
 
   dob TEXT,
   gender TEXT,
@@ -78,10 +82,15 @@ SELECT *
 FROM recommended_matches
 WHERE status = ?;
 ''';
-
   static const String changeMatchStatus = '''
 UPDATE recommended_matches
-SET status = ?
+SET status = ?, action_by = ?
 WHERE match_id = ?;
+''';
+
+  static const String getBlockedByMe = '''
+SELECT * 
+FROM recommended_matches
+WHERE status = ? AND action_by = ?;
 ''';
 }
