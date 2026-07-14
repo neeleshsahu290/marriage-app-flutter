@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'dart:developer';
 import 'package:swan_match/core/utils/date_utils.dart' as d;
 
@@ -58,7 +59,7 @@ class ChatTile extends StatelessWidget {
               radius: 28,
               backgroundColor: Colors.grey.shade200,
               backgroundImage: chat.profilePhoto != null
-                  ? NetworkImage(chat.profilePhoto!)
+                  ? CachedNetworkImageProvider(chat.profilePhoto!)
                   : null,
               child: chat.profilePhoto == null
                   ? Text(

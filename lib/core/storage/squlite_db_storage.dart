@@ -10,9 +10,12 @@ import 'package:swan_match/shared/models/user.dart';
 
 class SQLiteDbStorage {
   static Database? db;
+  static Future<Database>? _openFuture;
 
-  static Future<Database?>? open() async {
-    db = await openDatabase(
+  static Future<Database> open() async {
+    if (db != null) return db!;
+
+    _openFuture ??= openDatabase(
       join(await getDatabasesPath(), DatabaseConfig.databaseName),
       onCreate: (db, version) {
         return _createDb(db);
@@ -26,7 +29,9 @@ class SQLiteDbStorage {
       },
       version: DatabaseConfig.databaseVersion,
     );
-    return db;
+
+    db = await _openFuture;
+    return db!;
   }
 
   static Future<void> _createDb(Database db) async {
@@ -42,9 +47,13 @@ class SQLiteDbStorage {
       final dbPath = await getDatabasesPath();
       final path = join(dbPath, DatabaseConfig.databaseName);
 
+      if (db != null) {
+        await db!.close();
+      }
       await deleteDatabase(path);
 
       db = null; // reset reference
+      _openFuture = null; // reset future reference
 
       log("✅ Database cleared successfully");
     } catch (e) {

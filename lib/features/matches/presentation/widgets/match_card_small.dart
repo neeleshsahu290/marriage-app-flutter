@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -36,11 +37,13 @@ class MatchCardSmall extends StatelessWidget {
           /// PROFILE IMAGE
           ClipRRect(
             borderRadius: BorderRadius.circular(10),
-            child: Image.network(
-              user.profilePhotos.isNotEmpty ? user.profilePhotos.first : "",
+            child: CachedNetworkImage(
+              imageUrl: user.profilePhotos.isNotEmpty ? user.profilePhotos.first : "",
               width: 70,
               height: 70,
               fit: BoxFit.cover,
+              placeholder: (_, __) => Container(color: Colors.grey.shade200),
+              errorWidget: (_, __, ___) => const Icon(Icons.person, size: 40),
             ),
           ),
 

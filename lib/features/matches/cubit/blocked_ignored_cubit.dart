@@ -1,8 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:swan_match/core/utils/utils.dart';
 import 'package:swan_match/features/home/data/home_repository.dart';
 import 'package:swan_match/features/matches/cubit/blocked_ignored_state.dart';
 import 'package:swan_match/features/matches/data/matches_repository.dart';
 import 'package:swan_match/match_status.dart';
+import 'package:swan_match/shared/models/user.dart';
 
 class BlockedIgnoredCubit extends Cubit<BlockedIgnoredState> {
   final HomeRepository repository;
@@ -33,14 +35,25 @@ class BlockedIgnoredCubit extends Cubit<BlockedIgnoredState> {
     emit(state.copyWith(users: updatedUsers));
   }
 
-  sendRequest(String matchId, String userId) async {
+  Future<void> sendRequest(String matchId, String userId) async {
+    final originalUsers = List<User>.from(state.users);
     removeMatch(matchId);
-    repository.sentRequest(userId, matchId);
+    try {
+      await repository.sentRequest(userId, matchId);
+    } catch (e) {
+      emit(state.copyWith(users: originalUsers));
+      Utils.showError("Failed to send interest: ${e.toString()}");
+    }
   }
 
   Future<void> acceptRequest(String id) async {
+    final originalUsers = List<User>.from(state.users);
     removeMatch(id);
-
-    await matchRepository.acceptRequest(id);
+    try {
+      await matchRepository.acceptRequest(id);
+    } catch (e) {
+      emit(state.copyWith(users: originalUsers));
+      Utils.showError("Failed to accept request: ${e.toString()}");
+    }
   }
 }

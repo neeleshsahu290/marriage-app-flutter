@@ -81,7 +81,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
     final position = await LocationService.getUserLocation(context);
 
-    if (position != null) {
+    if (position != null && mounted) {
       latitude = position.latitude;
       longitude = position.longitude;
       log("User location: Lat: $latitude, Lng: $longitude");

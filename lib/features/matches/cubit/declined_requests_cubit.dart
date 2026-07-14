@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:swan_match/core/utils/utils.dart';
 import 'package:swan_match/features/home/data/home_repository.dart';
 import 'package:swan_match/features/matches/cubit/declined_requests_state.dart';
 import 'package:swan_match/shared/models/user.dart';
@@ -42,7 +43,13 @@ class DeclinedRequestsCubit extends Cubit<DeclinedRequestsState> {
   }
 
   Future<void> acceptAgain(User user) async {
+    final originalDeclined = List<User>.from(state.iDeclined);
     removeMatch(user.matchId ?? "");
-    await homeRepository.sentRequest(user.matchId ?? "", user.userId ?? "");
+    try {
+      await homeRepository.sentRequest(user.matchId ?? "", user.userId ?? "");
+    } catch (e) {
+      emit(state.copyWith(iDeclined: originalDeclined));
+      Utils.showError("Failed to accept request again: ${e.toString()}");
+    }
   }
 }

@@ -90,8 +90,9 @@ class _PaypalWrapper extends StatelessWidget {
             if (shouldExit == true) {
               debugPrint("PAYMENT CANCEL: ");
 
-              // ignore: use_build_context_synchronously
-              Navigator.pop(context, null);
+              if (context.mounted) {
+                Navigator.pop(context, null);
+              }
             }
           },
         ),

@@ -75,34 +75,49 @@ class MatchesCubit extends Cubit<MatchesState> {
       removeRecieved(id);
       await loadAccepted();
     } catch (e) {
-      // Utils.showError(e.toString());
+      Utils.showError("Failed to accept request: ${e.toString()}");
     }
   }
 
   Future<void> rejectRequest(String id) async {
+    final originalList = List<User>.from(state.received);
     try {
       removeRecieved(id);
       await repository.rejectRequest(id);
     } catch (e) {
-      //   Utils.showError(e.toString());
+      emit(state.copyWith(
+        received: originalList,
+        receivedStatus: originalList.isEmpty ? MatchesLoadStatus.empty : MatchesLoadStatus.success,
+      ));
+      Utils.showError("Failed to decline request: ${e.toString()}");
     }
   }
 
   Future<void> removeRequest(String id) async {
+    final originalList = List<User>.from(state.accepted);
     try {
       removeAccepted(id);
       await repository.revokeRequest(id);
     } catch (e) {
-      //  Utils.showError(e.toString());
+      emit(state.copyWith(
+        accepted: originalList,
+        acceptedStatus: originalList.isEmpty ? MatchesLoadStatus.empty : MatchesLoadStatus.success,
+      ));
+      Utils.showError("Failed to remove request: ${e.toString()}");
     }
   }
 
   Future<void> cancelRequest(String id) async {
+    final originalList = List<User>.from(state.sent);
     try {
       removeSent(id);
       await repository.cancelRequest(id);
     } catch (e) {
-      //    Utils.showError(e.toString());
+      emit(state.copyWith(
+        sent: originalList,
+        sentStatus: originalList.isEmpty ? MatchesLoadStatus.empty : MatchesLoadStatus.success,
+      ));
+      Utils.showError("Failed to cancel request: ${e.toString()}");
     }
   }
 

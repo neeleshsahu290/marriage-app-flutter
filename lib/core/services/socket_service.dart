@@ -68,6 +68,10 @@ class SocketService {
     socket?.on("receive_message", callback);
   }
 
+  void removeMessageListener() {
+    socket?.off("receive_message");
+  }
+
   void disconnect() {
     socket?.disconnect();
     socket?.dispose();

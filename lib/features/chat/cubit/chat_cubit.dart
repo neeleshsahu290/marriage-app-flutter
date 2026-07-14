@@ -97,6 +97,7 @@ class ChatCubit extends Cubit<ChatState> {
 
   @override
   Future<void> close() {
+    socketService.removeMessageListener();
     socketService.disconnect();
     return super.close();
   }

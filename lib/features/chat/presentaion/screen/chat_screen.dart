@@ -36,8 +36,16 @@ class _ChatScreenState extends State<ChatScreen> {
     _initializeChat(context, context.read<ChatCubit>());
   }
 
+  @override
+  void dispose() {
+    _controller.dispose();
+    _scrollController.dispose();
+    super.dispose();
+  }
+
   Future<void> _initializeChat(BuildContext context, ChatCubit cubit) async {
     try {
+      final firstChatMessage = context.tr.firstChatMessage;
       cubit.connect(widget.conversationId, widget.userId);
 
       await cubit.loadMessages(widget.conversationId);
@@ -48,8 +56,7 @@ class _ChatScreenState extends State<ChatScreen> {
         cubit.sendMessage(
           conversationId: widget.conversationId,
           senderId: widget.userId,
-          // ignore: use_build_context_synchronously
-          message: context.tr.firstChatMessage,
+          message: firstChatMessage,
         );
       }
     } catch (e) {

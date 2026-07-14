@@ -1,5 +1,7 @@
+import 'dart:developer';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:swan_match/core/storage/squlite_db_storage.dart';
+import 'package:swan_match/core/utils/utils.dart';
 import 'package:swan_match/features/home/data/home_repository.dart';
 import 'package:swan_match/shared/models/user.dart';
 import 'home_state.dart';
@@ -11,6 +13,8 @@ class HomeCubit extends Cubit<HomeState> {
   HomeCubit(this.repository) : super(HomeState.initial());
 
   Future<void> loadHomeMatches(status) async {
+    if (state.status == HomeStatus.loading) return; // Guard concurrent loading
+
     emit(state.copyWith(status: HomeStatus.loading));
     await Future.delayed(Duration(milliseconds: 200));
 
@@ -59,13 +63,23 @@ class HomeCubit extends Cubit<HomeState> {
   //   }
   // }
 
-  sendRequest(String matchId, String userId) async {
+  Future<void> sendRequest(String matchId, String userId) async {
     removeMatch(matchId);
-    repository.sentRequest(userId, matchId);
+    try {
+      await repository.sentRequest(userId, matchId);
+    } catch (e) {
+      log("Error sending request: $e");
+      Utils.showError("Failed to send interest. Please try again.");
+    }
   }
 
-  passRequest(String matchId) async {
+  Future<void> passRequest(String matchId) async {
     removeMatch(matchId);
-    repository.passRequest(matchId);
+    try {
+      await repository.passRequest(matchId);
+    } catch (e) {
+      log("Error passing request: $e");
+      Utils.showError("Failed to skip match. Please try again.");
+    }
   }
 }

@@ -33,39 +33,46 @@ class ImageSectionCard extends StatelessWidget {
             : Stack(
                 fit: StackFit.expand,
                 children: [
+                  CachedNetworkImage(
+                    imageUrl: imageUrl,
+
+                    fit: BoxFit.contain,
+                    placeholder: (_, __) =>
+                        Container(color: Colors.grey.shade300),
+                    errorWidget: (_, __, ___) =>
+                        const Center(child: Icon(Icons.person, size: 80)),
+                  ),
+
                   // 🫥 Blurred preview state
                   if (isBlurred)
-                    Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        BackdropFilter(
-                          filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-                          child: Container(
-                            color: Colors.black.withOpacity(0.25),
-                          ),
-                        ),
-                        Center(
-                          child: Container(
-                            padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: Colors.white.withOpacity(0.15),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black26,
-                                  blurRadius: 12,
-                                  spreadRadius: 2,
-                                ),
-                              ],
-                            ),
-                            child: const Icon(
-                              Icons.lock,
-                              color: Colors.black54,
-                              size: 40,
+                    ClipRect(
+                      child: BackdropFilter(
+                        filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+                        child: Container(
+                          color: Colors.black.withOpacity(0.25),
+                          child: Center(
+                            child: Container(
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Colors.white.withOpacity(0.15),
+                                boxShadow: const [
+                                  BoxShadow(
+                                    color: Colors.black26,
+                                    blurRadius: 12,
+                                    spreadRadius: 2,
+                                  ),
+                                ],
+                              ),
+                              child: const Icon(
+                                Icons.lock,
+                                color: Colors.black54,
+                                size: 40,
+                              ),
                             ),
                           ),
                         ),
-                      ],
+                      ),
                     ),
 
                   // 👀 Visible state gradient
@@ -79,16 +86,6 @@ class ImageSectionCard extends StatelessWidget {
                         ),
                       ),
                     ),
-
-                  CachedNetworkImage(
-                    imageUrl: imageUrl,
-
-                    fit: BoxFit.contain,
-                    placeholder: (_, __) =>
-                        Container(color: Colors.grey.shade300),
-                    errorWidget: (_, __, ___) =>
-                        const Center(child: Icon(Icons.person, size: 80)),
-                  ),
                 ],
               ),
       ),

@@ -93,6 +93,7 @@ class _SubscriptionPlanScreenState extends State<SubscriptionPlanScreen> {
                     // );
                     final plan = selectedPlan;
 
+                    final subscriptionCubit = context.read<SubscriptionCubit>();
                     final paymentResult =
                         await PaymentService.startPaypalPayment(
                           context: context,
@@ -104,17 +105,21 @@ class _SubscriptionPlanScreenState extends State<SubscriptionPlanScreen> {
 
                     final data = paymentResult["data"];
                     final paymentId = data["id"];
-                    // ignore: use_build_context_synchronously
-                    showCustomProgressDialog(context, message: "verifying...");
+                    
+                    if (context.mounted) {
+                      showCustomProgressDialog(context, message: "verifying...");
 
-                    // ignore: use_build_context_synchronously
-                    bool subscribe = await context
-                        .read<SubscriptionCubit>()
-                        .subscribe(plan: plan.id, paymentId: paymentId);
-                    dismissCustomProgressDialog(context);
-
-                    if (subscribe) {
-                      context.pop();
+                      bool subscribe = await subscriptionCubit.subscribe(
+                        plan: plan.id,
+                        paymentId: paymentId,
+                      );
+                      
+                      if (context.mounted) {
+                        dismissCustomProgressDialog(context);
+                        if (subscribe) {
+                          context.pop();
+                        }
+                      }
                     }
                   },
           ),

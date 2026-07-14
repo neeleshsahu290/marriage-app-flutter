@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:swan_match/features/matches/cubit/declined_requests_cubit.dart';
@@ -20,7 +21,7 @@ class DeclinedUserTile extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       child: ListTile(
         leading: CircleAvatar(
-          backgroundImage: NetworkImage(
+          backgroundImage: CachedNetworkImageProvider(
             user.profilePhotos.isNotEmpty ? user.profilePhotos.first : "",
           ),
         ),
