@@ -9,6 +9,9 @@ class PlanCard extends StatelessWidget {
   final bool best;
   final bool selected;
   final VoidCallback onTap;
+  final String? badgeText;
+  final Color? badgeColor;
+  final bool isActive;
 
   const PlanCard({
     super.key,
@@ -18,6 +21,9 @@ class PlanCard extends StatelessWidget {
     required this.best,
     required this.selected,
     required this.onTap,
+    this.badgeText,
+    this.badgeColor,
+    this.isActive = false,
   });
 
   @override
@@ -30,16 +36,29 @@ class PlanCard extends StatelessWidget {
           padding: const EdgeInsets.all(14),
 
           decoration: BoxDecoration(
-            color: selected
-                ? AppColors.secondary.withOpacity(.35)
-                : AppColors.surface,
+            color: isActive
+                ? Colors.amber.shade50.withOpacity(0.5)
+                : (selected
+                    ? AppColors.secondary.withOpacity(.35)
+                    : AppColors.surface),
 
             borderRadius: BorderRadius.circular(14),
 
             border: Border.all(
-              color: selected ? AppColors.primary : AppColors.border,
-              width: selected ? 2 : 1,
+              color: isActive
+                  ? Colors.amber.shade700
+                  : (selected ? AppColors.primary : AppColors.border),
+              width: isActive ? 3 : (selected ? 2 : 1),
             ),
+            boxShadow: isActive
+                ? [
+                    BoxShadow(
+                      color: Colors.amber.withOpacity(0.2),
+                      blurRadius: 8,
+                      offset: const Offset(0, 4),
+                    ),
+                  ]
+                : null,
           ),
 
           child: Column(
@@ -59,9 +78,27 @@ class PlanCard extends StatelessWidget {
                           ),
                         ),
 
-                        const SizedBox(width: 6),
-
-                        if (best)
+                        if (badgeText != null) ...[
+                          const SizedBox(width: 6),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: badgeColor ?? AppColors.primary,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Text(
+                              badgeText!,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 10,
+                              ),
+                            ),
+                          ),
+                        ] else if (best) ...[
+                          const SizedBox(width: 6),
                           Container(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 6,
@@ -79,6 +116,7 @@ class PlanCard extends StatelessWidget {
                               ),
                             ),
                           ),
+                        ],
                       ],
                     ),
                   ),
