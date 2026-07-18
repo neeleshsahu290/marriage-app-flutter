@@ -58,4 +58,9 @@ class ApiConstants {
   static const checkSubscription = "/subscription/check-subscription";
 
   static const cancelSubscription = "/subscription/cancel-subscription";
+
+  // Razorpay
+  static const createRazorpayOrder = "/subscription/razorpay/order";
+  static const verifyRazorpayPayment = "/subscription/razorpay/verify";
+  static const String getMe = "/auth/me";
 }

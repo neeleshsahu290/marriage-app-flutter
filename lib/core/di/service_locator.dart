@@ -30,6 +30,9 @@ import 'package:swan_match/features/settings/data/settings_repository.dart';
 import 'package:swan_match/features/settings/data/settings_repository_impl.dart';
 import 'package:swan_match/features/setup/cubit/startup_cubit.dart';
 import 'package:swan_match/features/setup/data/startup_repository.dart';
+import 'package:swan_match/features/subscription/cubit/subscription_cubit.dart';
+import 'package:swan_match/features/subscription/data/subscription_repository.dart';
+import 'package:swan_match/features/subscription/data/subscription_repository.impl.dart';
 
 final getIt = GetIt.instance;
 
@@ -109,4 +112,10 @@ Future<void> setupDI() async {
     () =>
         BlockedIgnoredCubit(getIt<HomeRepository>(), getIt<MatchRepository>()),
   );
+
+  // Subscription
+  getIt.registerLazySingleton<SubscriptionRepository>(
+    () => SubscriptionRepositoryImpl(getIt()),
+  );
+  getIt.registerFactory(() => SubscriptionCubit(getIt<SubscriptionRepository>()));
 }

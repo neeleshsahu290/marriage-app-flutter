@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:swan_match/core/services/payment_service.dart';
-import 'package:swan_match/core/services/stripe_payment_service.dart';
+import 'package:swan_match/core/di/service_locator.dart';
+import 'package:swan_match/features/auth/data/auth_repository.dart';
+import 'package:swan_match/core/services/razorpay_payment_service.dart';
 import 'package:swan_match/core/storage/app_prefs.dart';
 import 'package:swan_match/core/storage/pref_names.dart';
 
@@ -17,6 +18,7 @@ import 'package:swan_match/features/subscription/presentation/widgets/plan_card.
 import 'package:swan_match/shared/widgets/buttons/primarybutton.dart';
 import 'package:swan_match/shared/widgets/common/custom_app_bar.dart';
 import 'package:swan_match/shared/widgets/loaders/app_loader.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 class SubscriptionPlanScreen extends StatefulWidget {
   const SubscriptionPlanScreen({super.key});
@@ -87,37 +89,68 @@ class _SubscriptionPlanScreenState extends State<SubscriptionPlanScreen> {
             onPressed: selectedIndex == -1
                 ? null
                 : () async {
-                    // final success = await StripeService.instance.makePayment(
-                    //   amount: 5000,
-                    //   currency: "inr",
-                    // );
                     final plan = selectedPlan;
-
                     final subscriptionCubit = context.read<SubscriptionCubit>();
-                    final paymentResult =
-                        await PaymentService.startPaypalPayment(
-                          context: context,
-                          plan: plan.id,
-                          price: plan.price,
-                        );
 
-                    if (paymentResult == null) return;
+                    showCustomProgressDialog(context, message: "Creating order...");
 
-                    final data = paymentResult["data"];
-                    final paymentId = data["id"];
+                    // 1. Create order on the backend
+                    final orderData = await subscriptionCubit.createRazorpayOrder(plan: plan.id);
                     
                     if (context.mounted) {
-                      showCustomProgressDialog(context, message: "verifying...");
+                      dismissCustomProgressDialog(context);
+                    }
 
-                      bool subscribe = await subscriptionCubit.subscribe(
+                    if (orderData == null) {
+                      Fluttertoast.showToast(msg: "Failed to create payment order. Try again.");
+                      return;
+                    }
+
+                    final orderId = orderData["id"];
+                    final amount = orderData["amount"];
+                    final currency = orderData["currency"];
+                    final key = orderData["key"];
+                    final email = AppPrefs.getString(PrefNames.email);
+                    final phone = AppPrefs.getString(PrefNames.phone);
+
+                    // 2. Open Razorpay Checkout SDK
+                    final paymentResult = await RazorpayPaymentService.startPayment(
+                      orderId: orderId,
+                      amount: amount,
+                      key: key,
+                      planName: plan.title,
+                      email: email,
+                      phone: phone,
+                    );
+
+                    if (paymentResult == null) {
+                      Fluttertoast.showToast(msg: "Payment cancelled or failed.");
+                      return;
+                    }
+
+                    // 3. Verify Payment and Activate Subscription
+                    if (context.mounted) {
+                      showCustomProgressDialog(context, message: "Verifying payment...");
+
+                      bool verified = await subscriptionCubit.verifyRazorpayPayment(
                         plan: plan.id,
-                        paymentId: paymentId,
+                        orderId: paymentResult["razorpay_order_id"],
+                        paymentId: paymentResult["razorpay_payment_id"],
+                        signature: paymentResult["razorpay_signature"],
                       );
                       
                       if (context.mounted) {
                         dismissCustomProgressDialog(context);
-                        if (subscribe) {
+                        if (verified) {
+                          try {
+                            await getIt<AuthRepository>().fetchAndStoreCurrentUserDetails();
+                          } catch (e) {
+                            debugPrint("Failed to refresh user details: $e");
+                          }
+                          Fluttertoast.showToast(msg: "Subscription activated successfully!");
                           context.pop();
+                        } else {
+                          Fluttertoast.showToast(msg: "Payment verification failed.");
                         }
                       }
                     }

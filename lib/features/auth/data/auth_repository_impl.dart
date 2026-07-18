@@ -253,4 +253,57 @@ class AuthRepositoryImpl implements AuthRepository {
       throw e.message ?? "Something went wrong";
     }
   }
+
+  @override
+  Future<void> fetchAndStoreCurrentUserDetails() async {
+    try {
+      final res = await api.get(ApiConstants.getMe);
+      final data = res.data["data"];
+      if (data != null && data["user"] != null) {
+        final user = data["user"];
+        await AppPrefs.setString(PrefNames.userId, user['user_id'] ?? '');
+        await AppPrefs.setString(PrefNames.email, user['email'] ?? '');
+        await AppPrefs.setString(PrefNames.phone, user['phone'] ?? '');
+
+        await AppPrefs.setBool(PrefNames.isActive, user['is_active'] ?? false);
+
+        await AppPrefs.setBool(
+          PrefNames.showOnlineStatus,
+          user['show_online_status'] ?? false,
+        );
+
+        await AppPrefs.setBool(PrefNames.showEmail, user['show_email'] ?? false);
+
+        await AppPrefs.setBool(PrefNames.showPhone, user['show_phone'] ?? false);
+
+        await AppPrefs.setString(
+          PrefNames.photoVisibility,
+          user['photo_visibility'] ?? '',
+        );
+
+        await AppPrefs.setBool(
+          PrefNames.onboardingCompleted,
+          user['onboarding_completed'] ?? false,
+        );
+
+        await SubscriptionManager.I.update(
+          active: user['subscription_active'] ?? false,
+          plan: user['subscription_plan'],
+          expire: user['subscription_expire'] != null
+              ? DateTime.tryParse(user['subscription_expire'])
+              : null,
+          sentRequests: user['sent_requests'] ?? 0,
+        );
+
+        if (user['profile'] != null) {
+          await AppPrefs.setString(
+            PrefNames.userProfile,
+            jsonEncode(user['profile']),
+          );
+        }
+      }
+    } on DioException catch (e) {
+      throw e.message ?? "Something went wrong";
+    }
+  }
 }

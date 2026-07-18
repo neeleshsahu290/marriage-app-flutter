@@ -1,0 +1,265 @@
+================================================================================
+COMPLETE DEEP-DIVE BLUEPRINT: RAZORPAY PAYMENT & SUBSCRIPTION SYSTEM
+================================================================================
+
+This document provides a low-level, step-by-step reference guide detailing the 
+architecture, database schemas, code snippets, and API signatures for the Razorpay 
+payment and subscription system implemented in your Node.js backend and Flutter app.
+
+================================================================================
+PART 1: BACKEND DEEP DIVE (Node.js & TypeScript)
+================================================================================
+
+--------------------------------------------------------------------------------
+1.1 DATABASE SCHEMA & ENTITIES
+--------------------------------------------------------------------------------
+
+A. 'users' Table Modifications
+Cached columns are added directly to the User entity for sub-millisecond status checks:
+  - subscription_active: boolean (Indicates if the user has premium access)
+  - subscription_plan: string | null (Holds plan identifier: "monthly", "six_months", "yearly")
+  - subscription_expire: Date | null (The timestamp when access will automatically cease)
+
+File Location: src/entity/User.ts
+----------------------------------
+@Column({ default: false })
+subscription_active: boolean;
+
+@Column({ nullable: true })
+subscription_plan: string;
+
+@Column({ type: "timestamp with time zone", nullable: true })
+subscription_expire: Date;
+
+
+B. 'subscriptions' Table
+Stores the historical ledger of all processed transactions.
+
+File Location: src/entity/Subscription.ts
+------------------------------------------
+@Entity("subscriptions")
+export class Subscription extends BaseEntity {
+  @PrimaryGeneratedColumn("uuid")
+  id: string;
+
+  @Column()
+  user_id: string;
+
+  @Column()
+  plan: string; // "monthly" | "six_months" | "yearly"
+
+  @Column("decimal", { precision: 10, scale: 2 })
+  price: number; // Actual cost in USD/INR
+
+  @Column()
+  payment_id: string; // Razorpay payment ID (e.g., pay_Nzk3MzMz) or Order ID
+
+  @Column({ type: "varchar", default: "active" })
+  status: string; // "active" | "cancelled" | "expired"
+
+  @CreateDateColumn({ type: "timestamp with time zone" })
+  start_date: Date;
+
+  @Column({ type: "timestamp with time zone" })
+  expire_date: Date;
+}
+
+--------------------------------------------------------------------------------
+1.2 API ENDPOINT SPECS
+--------------------------------------------------------------------------------
+
+A. CREATE ORDER ENDPOINT
+Creates a transaction order on Razorpay servers and returns the identifier.
+- Endpoint: POST /api/subscription/razorpay/order
+- Headers: Authorization: Bearer <JWT_TOKEN>
+- Request Body:
+  {
+    "plan": "monthly" // options: "monthly" | "six_months" | "yearly"
+  }
+- Response Body (200 OK):
+  {
+    "success": true,
+    "message": "Order created successfully",
+    "data": {
+      "id": "order_NzlkMzMzMzM", // Razorpay Order ID
+      "amount": 79900,           // Cost in paise (INR 799.00)
+      "currency": "INR",
+      "is_simulation": false,
+      "key": "rzp_test_xxxxxx"   // Public Key ID for the Flutter SDK checkout
+    }
+  }
+
+B. VERIFY PAYMENT ENDPOINT
+Validates the cryptographic signature sent by the mobile app upon payment completion.
+- Endpoint: POST /api/subscription/razorpay/verify
+- Headers: Authorization: Bearer <JWT_TOKEN>
+- Request Body:
+  {
+    "plan": "monthly",
+    "razorpay_order_id": "order_NzlkMzMzMzM",
+    "razorpay_payment_id": "pay_NzlsMzMzMzM",
+    "razorpay_signature": "b96841e4d3c90e6..."
+  }
+- Response Body (200 OK):
+  {
+    "success": true,
+    "message": "Subscription activated successfully",
+    "data": {
+      "active": true,
+      "plan": "monthly",
+      "expire": "2026-08-17T11:46:18.000Z"
+    }
+  }
+
+C. WEBHOOK ENDPOINT
+Receives background notifications directly from Razorpay.
+- Endpoint: POST /api/subscription/razorpay/webhook
+- Headers: 
+  - x-razorpay-signature: <HMAC_SHA256_SIGNATURE>
+- Request Body (Sample order.paid payload structure):
+  {
+    "entity": "event",
+    "account_id": "acc_xxxxxx",
+    "event": "order.paid",
+    "payload": {
+      "payment": {
+        "entity": {
+          "id": "pay_NzlsMzMzMzM",
+          "amount": 79900,
+          "status": "captured"
+        }
+      },
+      "order": {
+        "entity": {
+          "id": "order_NzlkMzMzMzM",
+          "notes": {
+            "user_id": "6fabe492-22b7-4009-91aa-b1a4f593ffd6",
+            "plan": "monthly"
+          }
+        }
+      }
+    }
+  }
+
+--------------------------------------------------------------------------------
+1.3 SIGNATURE VERIFICATION MATHEMATICS
+--------------------------------------------------------------------------------
+
+Signature verification prevents request tampering. The signature is verified by hashing:
+  payload = order_id + "|" + payment_id
+  expected_signature = HMAC_SHA256(payload, RAZORPAY_KEY_SECRET)
+
+Code Implementation:
+--------------------
+const text = `${orderId}|${paymentId}`;
+const generatedSignature = crypto
+  .createHmac("sha256", keySecret)
+  .update(text)
+  .digest("hex");
+const isValid = generatedSignature === signature;
+
+
+================================================================================
+PART 2: MOBILE CLIENT DEEP DIVE (Flutter & Dart)
+================================================================================
+
+--------------------------------------------------------------------------------
+2.1 RAZORPAY SDK WRAPPER
+--------------------------------------------------------------------------------
+
+We encapsulate the Razorpay callback listeners into a clean Future interface.
+
+File Location: lib/core/services/razorpay_payment_service.dart
+-------------------------------------------------------------
+import 'dart:async';
+import 'package:razorpay_flutter/razorpay_flutter.dart';
+
+class RazorpayPaymentService {
+  final Razorpay _razorpay = Razorpay();
+
+  Future<Map<String, dynamic>?> openCheckout({
+    required String keyId,
+    required String orderId,
+    required int amount,
+    required String description,
+    required String email,
+    required String phone,
+  }) {
+    final completer = Completer<Map<String, dynamic>?>();
+
+    // 1. Success Callback
+    _razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, (PaymentSuccessResponse response) {
+      completer.complete({
+        'razorpay_order_id': response.orderId ?? orderId,
+        'razorpay_payment_id': response.paymentId,
+        'razorpay_signature': response.signature,
+      });
+    });
+
+    // 2. Error Callback
+    _razorpay.on(Razorpay.EVENT_PAYMENT_ERROR, (PaymentFailureResponse response) {
+      completer.complete(null); // Resolves as null to indicate cancellation/failure
+    });
+
+    // 3. Setup checkout config options
+    final options = {
+      'key': keyId,
+      'amount': amount,
+      'name': 'Swan Match',
+      'order_id': orderId,
+      'description': description,
+      'prefill': {
+        'contact': phone,
+        'email': email,
+      },
+      'external': {
+        'wallets': ['paytm']
+      }
+    };
+
+    try {
+      _razorpay.open(options);
+    } catch (e) {
+      completer.complete(null);
+    }
+
+    return completer.future;
+  }
+
+  void dispose() {
+    _razorpay.clear();
+  }
+}
+
+--------------------------------------------------------------------------------
+2.2 STATE MANAGEMENT FLOW
+--------------------------------------------------------------------------------
+
+A. Cubit Interaction Sequence
+1. Flutter calls `subscribe(plan: "monthly")` in `SubscriptionCubit`.
+2. State emits `loading: true`.
+3. Calls repository: `repo.createRazorpayOrder(plan)`.
+4. Repository gets `RazorpayOrderData` containing `orderId`, `keyId`, `amount`.
+5. Cubit invokes `RazorpayPaymentService.openCheckout(...)`.
+6. Client UI displays the bottom sheet.
+7. Payment finishes:
+   - If cancelled: completer returns `null`. State emits `loading: false` & error toast.
+   - If success: returns credentials.
+8. Cubit calls: `repo.verifyRazorpayPayment(payload)`.
+9. Server validates signature, saves to DB, returns `success: true`.
+10. Cubit calls internal `check()` which fetches updated user profile.
+11. `check()` calls `SubscriptionManager.I.update(...)` to write details into SharedPreferences.
+12. Premium unlocks instantly.
+
+================================================================================
+PART 3: STEP-BY-STEP INTEGRATION CHECKLIST FOR GOING LIVE
+================================================================================
+1. Change Razorpay Dashboard from "Test Mode" to "Live Mode".
+2. Generate your production "Key ID" and "Key Secret".
+3. Update production values in your backend server `.env` file.
+4. Set up an SSL endpoint for your backend and expose the webhook:
+   `https://api.yourdomain.com/api/subscription/razorpay/webhook`.
+5. Add the Webhook URL in your Razorpay Live Settings dashboard, choose the `order.paid` event, 
+   set a custom webhook secret, and define `RAZORPAY_WEBHOOK_SECRET` in your backend `.env`.
+6. Set `isProd = true` inside Flutter's `lib/core/constants/api_constants.dart`.
+================================================================================

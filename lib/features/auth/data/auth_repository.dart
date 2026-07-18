@@ -38,4 +38,6 @@ abstract class AuthRepository {
     String? phone,
     required String password,
   });
+
+  Future<void> fetchAndStoreCurrentUserDetails();
 }

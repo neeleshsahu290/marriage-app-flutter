@@ -48,4 +48,42 @@ class SubscriptionRepositoryImpl implements SubscriptionRepository {
       throw e.message ?? "Something went wrong";
     }
   }
+
+  /// CREATE RAZORPAY ORDER
+  @override
+  Future<Map<String, dynamic>> createRazorpayOrder({required String plan}) async {
+    try {
+      final res = await api.post(
+        ApiConstants.createRazorpayOrder,
+        data: {"plan": plan},
+      );
+      return Map<String, dynamic>.from(res.data["data"]);
+    } on DioException catch (e) {
+      throw e.message ?? "Something went wrong";
+    }
+  }
+
+  /// VERIFY RAZORPAY PAYMENT
+  @override
+  Future<bool> verifyRazorpayPayment({
+    required String plan,
+    required String orderId,
+    required String paymentId,
+    required String signature,
+  }) async {
+    try {
+      final res = await api.post(
+        ApiConstants.verifyRazorpayPayment,
+        data: {
+          "plan": plan,
+          "razorpay_order_id": orderId,
+          "razorpay_payment_id": paymentId,
+          "razorpay_signature": signature,
+        },
+      );
+      return res.data["success"] == true;
+    } on DioException catch (e) {
+      throw e.message ?? "Something went wrong";
+    }
+  }
 }

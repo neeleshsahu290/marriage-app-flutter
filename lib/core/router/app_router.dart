@@ -41,6 +41,7 @@ import 'package:swan_match/features/setup/presentation/splash_screen.dart';
 import 'package:swan_match/features/home/pesentation/home_screen.dart';
 import 'package:swan_match/features/setup/presentation/welcome_screen.dart';
 import 'package:swan_match/features/subscription/presentation/subscription_plan_screen.dart';
+import 'package:swan_match/features/subscription/cubit/subscription_cubit.dart';
 import 'package:swan_match/shared/models/user.dart';
 
 import 'route_names.dart';
@@ -302,7 +303,10 @@ GoRouter router = GoRouter(
 
     GoRoute(
       path: RouteNames.subscriptionPlan,
-      builder: (_, __) => const SubscriptionPlanScreen(),
+      builder: (context, state) => BlocProvider(
+        create: (_) => getIt<SubscriptionCubit>()..check(),
+        child: const SubscriptionPlanScreen(),
+      ),
     ),
   ],
 );
