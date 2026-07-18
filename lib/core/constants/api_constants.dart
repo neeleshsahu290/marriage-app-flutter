@@ -1,13 +1,13 @@
 class ApiConstants {
   ApiConstants._();
 
-  static const bool isProd = true;
+  static const bool isProd = false;
   // static const String host = isProd
   //     ? "marriage-app-backend.onrender.com"
   //     : "192.168.29.39:4000";
   static const String host = isProd
       ? 'https://marriage-app-backend.onrender.com'
-      : 'http://192.168.29.104:4000';
+      : 'http://192.168.29.163:4000';
 
   static String get apiBase => "$host/api";
 

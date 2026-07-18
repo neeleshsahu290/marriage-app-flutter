@@ -2,7 +2,12 @@ class AppConstants {
   static const appName = 'Zawaje';
   static const supportEmail = 'support@zawaje.com';
 
-  static const supabaseUrl = 'https://walrabcelbefbzzmxvqd.supabase.co';
+  static const supabaseUrl = 'https://rpevnyxtlgsrwalcwjcu.supabase.co';
   static const supabaseAnonKey =
-      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndhbHJhYmNlbGJlZmJ6em14dnFkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njg1MzAxMTcsImV4cCI6MjA4NDEwNjExN30.iqOmR1_c9-Me2DkknAaR_PRGB62LD_uMys3NCxFPIP0';
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJwZXZueXh0bGdzcndhbGN3amN1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMzNTMzOTAsImV4cCI6MjA5ODkyOTM5MH0.fiGzyKIH02ma3Gr5IpMPNsBVJwy7DMsxHl2_ky__4Vc';
 }
+
+
+
+
+
