@@ -1,3 +1,4 @@
+import 'dart:ui';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -20,6 +21,15 @@ class MatchCardSmall extends StatelessWidget {
 
   const MatchCardSmall({super.key, required this.user, required this.type});
 
+  bool get _shouldBlur {
+    final visibility = user.photoVisibility;
+    if (visibility == "hidden" || visibility == "blurred_preview") return true;
+    if (visibility == "visible_to_matches") {
+      return type != CardType.accepted;
+    }
+    return false;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -37,13 +47,41 @@ class MatchCardSmall extends StatelessWidget {
           /// PROFILE IMAGE
           ClipRRect(
             borderRadius: BorderRadius.circular(10),
-            child: CachedNetworkImage(
-              imageUrl: user.profilePhotos.isNotEmpty ? user.profilePhotos.first : "",
+            child: SizedBox(
               width: 70,
               height: 70,
-              fit: BoxFit.cover,
-              placeholder: (_, __) => Container(color: Colors.grey.shade200),
-              errorWidget: (_, __, ___) => const Icon(Icons.person, size: 40),
+              child: user.photoVisibility == "hidden"
+                  ? Container(
+                      color: Colors.grey.shade200,
+                      child: const Icon(Icons.person, size: 40, color: Colors.grey),
+                    )
+                  : Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        CachedNetworkImage(
+                          imageUrl: user.profilePhotos.isNotEmpty ? user.profilePhotos.first : "",
+                          fit: BoxFit.cover,
+                          placeholder: (_, __) => Container(color: Colors.grey.shade200),
+                          errorWidget: (_, __, ___) => const Icon(Icons.person, size: 40),
+                        ),
+                        if (_shouldBlur)
+                          ClipRect(
+                            child: BackdropFilter(
+                              filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+                              child: Container(
+                                color: Colors.black.withOpacity(0.2),
+                                child: const Center(
+                                  child: Icon(
+                                    Icons.lock,
+                                    color: Colors.white70,
+                                    size: 20,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
             ),
           ),
 

@@ -119,10 +119,11 @@ class User {
       heightCm: json["height_cm"].toString(),
       religion: json["religion"],
       religiousFaith: json["religious_faith"],
-
-      languagesKnown: json["languages_known"] == null
-          ? []
-          : List<String>.from(json["languages_known"].map((x) => x)),
+      languagesKnown: (json["languages_known"] as List?)
+              ?.map((x) => x?.toString())
+              .whereType<String>()
+              .toList() ??
+          [],
 
       bio: json["bio"],
       maritalStatus: json["marital_status"],
@@ -132,25 +133,37 @@ class User {
       educationLevel: json["education_level"],
       profession: json["profession"],
 
-      personalityTraits: json["personality_traits"] == null
-          ? []
-          : List<String>.from(json["personality_traits"].map((x) => x)),
+      personalityTraits: (json["personality_traits"] as List?)
+              ?.map((x) => x?.toString())
+              .whereType<String>()
+              .toList() ??
+          [],
 
-      hobbies: json["hobbies"] == null
-          ? []
-          : List<String>.from(json["hobbies"].map((x) => x)),
+      hobbies: (json["hobbies"] as List?)
+              ?.map((x) => x?.toString())
+              .whereType<String>()
+              .toList() ??
+          [],
 
-      profilePhotos: json["profile_photos"] == null
-          ? []
-          : List<String>.from(json["profile_photos"].map((x) => x)),
+      profilePhotos: (json["profile_photos"] as List?)
+              ?.map((x) => x?.toString())
+              .whereType<String>()
+              .toList() ??
+          [],
 
-      habits: json["habits"] == null
-          ? []
-          : List<String>.from(json["habits"].map((x) => x)),
+      habits: (json["habits"] is List)
+          ? List<String>.from((json["habits"] as List).map((e) => e.toString()))
+          : (json["habits"] is Map)
+              ? (json["habits"] as Map).entries
+                  .map((e) => "${e.key}: ${e.value}")
+                  .toList()
+              : [],
 
-      images: json["images"] == null
-          ? []
-          : List<String>.from(json["images"].map((x) => x)),
+      images: (json["images"] as List?)
+              ?.map((x) => x?.toString())
+              .whereType<String>()
+              .toList() ??
+          [],
 
       marriagePriority: json["marriage_priority"],
 
@@ -182,6 +195,17 @@ class User {
   }
 
   factory User.fromDb(Map<String, dynamic> map) {
+    List<String> decodeList(dynamic val) {
+      if (val == null) return [];
+      try {
+        final decoded = jsonDecode(val);
+        if (decoded == null) return [];
+        return List<String>.from(decoded.map((x) => x.toString()));
+      } catch (_) {
+        return [];
+      }
+    }
+
     return User(
       matchId: map["match_id"],
       status: map["status"],
@@ -198,9 +222,7 @@ class User {
       religion: map["religion"],
       religiousFaith: map["religious_faith"],
 
-      languagesKnown: map["languages_known"] == null
-          ? []
-          : List<String>.from(jsonDecode(map["languages_known"])),
+      languagesKnown: decodeList(map["languages_known"]),
 
       bio: map["bio"],
       maritalStatus: map["marital_status"],
@@ -212,25 +234,15 @@ class User {
       educationLevel: map["education_level"],
       profession: map["profession"],
 
-      personalityTraits: map["personality_traits"] == null
-          ? []
-          : List<String>.from(jsonDecode(map["personality_traits"])),
+      personalityTraits: decodeList(map["personality_traits"]),
 
-      hobbies: map["hobbies"] == null
-          ? []
-          : List<String>.from(jsonDecode(map["hobbies"])),
+      hobbies: decodeList(map["hobbies"]),
 
-      profilePhotos: map["profile_photos"] == null
-          ? []
-          : List<String>.from(jsonDecode(map["profile_photos"])),
+      profilePhotos: decodeList(map["profile_photos"]),
 
-      habits: map["habits"] == null
-          ? []
-          : List<String>.from(jsonDecode(map["habits"])),
+      habits: decodeList(map["habits"]),
 
-      images: map["images"] == null
-          ? []
-          : List<String>.from(jsonDecode(map["images"])),
+      images: decodeList(map["images"]),
 
       marriagePriority: map["marriage_priority"],
 

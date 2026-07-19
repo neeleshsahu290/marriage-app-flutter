@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:swan_match/core/storage/app_prefs.dart';
+import 'package:swan_match/core/storage/pref_names.dart';
 import 'package:swan_match/core/theme/app_colors.dart';
 import 'package:swan_match/core/utils/extensions.dart';
 import 'package:swan_match/core/utils/utils.dart';
@@ -29,10 +31,12 @@ class ChatScreen extends StatefulWidget {
 class _ChatScreenState extends State<ChatScreen> {
   final TextEditingController _controller = TextEditingController();
   final ScrollController _scrollController = ScrollController();
+  late final String _currentUserId;
 
   @override
   void initState() {
     super.initState();
+    _currentUserId = AppPrefs.getString(PrefNames.userId);
     _initializeChat(context, context.read<ChatCubit>());
   }
 
@@ -46,7 +50,7 @@ class _ChatScreenState extends State<ChatScreen> {
   Future<void> _initializeChat(BuildContext context, ChatCubit cubit) async {
     try {
       final firstChatMessage = context.tr.firstChatMessage;
-      cubit.connect(widget.conversationId, widget.userId);
+      cubit.connect(widget.conversationId, _currentUserId);
 
       await cubit.loadMessages(widget.conversationId);
 
@@ -55,7 +59,7 @@ class _ChatScreenState extends State<ChatScreen> {
       if (state.error == null && state.messages.isEmpty) {
         cubit.sendMessage(
           conversationId: widget.conversationId,
-          senderId: widget.userId,
+          senderId: _currentUserId,
           message: firstChatMessage,
         );
       }
@@ -71,7 +75,7 @@ class _ChatScreenState extends State<ChatScreen> {
 
     context.read<ChatCubit>().sendMessage(
       conversationId: widget.conversationId,
-      senderId: widget.userId,
+      senderId: _currentUserId,
       message: text,
     );
 
@@ -148,7 +152,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     child: MessageList(
                       messages: state.messages,
                       scrollController: _scrollController,
-                      currentUserId: widget.userId,
+                      currentUserId: _currentUserId,
                     ),
                   ),
 

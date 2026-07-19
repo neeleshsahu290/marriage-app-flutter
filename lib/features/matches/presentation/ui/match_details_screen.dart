@@ -20,6 +20,16 @@ class MatchDetailsScreen extends StatelessWidget {
 
   const MatchDetailsScreen({super.key, required this.user});
 
+  String _getPhotoStatus() {
+    final visibility = user.photoVisibility;
+    if (visibility == "hidden") return "hidden";
+    if (visibility == "blurred_preview") return "blurred_preview";
+    if (visibility == "visible_to_matches") {
+      return user.status == "ACCEPTED" ? "visible_to_matches" : "blurred_preview";
+    }
+    return "visible_to_matches";
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -34,7 +44,8 @@ class MatchDetailsScreen extends StatelessWidget {
           children: [
             HeaderImageScroll(
               images: user.profilePhotos,
-              status: user.photoVisibility ?? "visible_to_matches",
+              status: _getPhotoStatus(),
+              matchStatus: user.status,
             ),
             Padding(
               padding: const EdgeInsets.all(20),

@@ -24,6 +24,18 @@ class ProfileCard extends StatelessWidget {
 
   const ProfileCard({super.key, required this.user, required this.cardType});
 
+  String get _photoStatus {
+    final visibility = user.photoVisibility;
+    if (visibility == "hidden") return "hidden";
+    if (visibility == "blurred_preview") return "blurred_preview";
+    if (visibility == "visible_to_matches") {
+      return cardType == CardType.accepted
+          ? "visible_to_matches"
+          : "blurred_preview";
+    }
+    return "visible_to_matches";
+  }
+
   List<String> _buildTags() {
     return [
       user.profession ?? "",
@@ -66,7 +78,8 @@ class ProfileCard extends StatelessWidget {
                   imageUrl: user.profilePhotos.isNotEmpty
                       ? user.profilePhotos.first
                       : "",
-                  status: user.photoVisibility ?? "visible_to_matches",
+                  status: _photoStatus,
+                  matchStatus: user.status,
                 ),
 
                 /// CONTENT

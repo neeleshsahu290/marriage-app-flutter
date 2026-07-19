@@ -15,12 +15,14 @@ class HeaderImageScroll extends StatefulWidget {
   // "blurred_preview"
   // "visible_to_matches"
   final String status;
+  final String? matchStatus;
 
   const HeaderImageScroll({
     super.key,
     required this.images,
     this.height = 35,
     this.status = "blurred_preview",
+    this.matchStatus,
   });
 
   @override
@@ -33,6 +35,17 @@ class _HeaderImageScrollState extends State<HeaderImageScroll> {
   bool get isHidden => widget.status == "hidden";
   bool get isBlurred => widget.status == "blurred_preview";
   bool get isVisible => widget.status == "visible_to_matches";
+
+  String _getLockMessage() {
+    final matchStatus = widget.matchStatus;
+    if (matchStatus == "SENT") {
+      return "Interest Sent\nAwaiting acceptance to unlock";
+    }
+    if (matchStatus == "RECIEVED" || matchStatus == "RECEIVED") {
+      return "Accept Interest to unlock photos";
+    }
+    return "Send Interest to unlock photos";
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -80,23 +93,49 @@ class _HeaderImageScrollState extends State<HeaderImageScroll> {
                               ),
                             ),
                             Center(
-                              child: Container(
-                                padding: const EdgeInsets.all(12),
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: Colors.white.withOpacity(0.15),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.black26,
-                                      blurRadius: 12,
-                                      spreadRadius: 2,
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 16),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.all(12),
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: Colors.white.withOpacity(0.15),
+                                        boxShadow: const [
+                                          BoxShadow(
+                                            color: Colors.black26,
+                                            blurRadius: 12,
+                                            spreadRadius: 2,
+                                          ),
+                                        ],
+                                      ),
+                                      child: const Icon(
+                                        Icons.lock_outline,
+                                        color: Colors.white70,
+                                        size: 36,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 12),
+                                    Text(
+                                      _getLockMessage(),
+                                      textAlign: TextAlign.center,
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600,
+                                        shadows: [
+                                          Shadow(
+                                            blurRadius: 10.0,
+                                            color: Colors.black54,
+                                            offset: Offset(0, 2),
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ],
-                                ),
-                                child: const Icon(
-                                  Icons.lock,
-                                  color: Colors.black54,
-                                  size: 40,
                                 ),
                               ),
                             ),
